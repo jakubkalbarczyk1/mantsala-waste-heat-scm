@@ -1,0 +1,2 @@
+check,n_donors,n_predictors,att_eur_mwh,pre_rmspe,post_rmspe,ratio,p_value,p_value_all,n_placebos,n_placebos_5x
+Covariates as predictors (kept set),59,16,5.27,1.973,5.746,2.91,0.237,0.25,59,58

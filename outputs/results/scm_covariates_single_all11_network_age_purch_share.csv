@@ -1,0 +1,7 @@
+cov,weight,n,att,pre,p,synth,mantsala
+network_age,0 (lags only),64,-0.98,0.82,0.717,,38.5
+network_age,0.05,64,3.02,1.39,0.438,32.81,38.5
+network_age,0.2,64,7.52,2.3,0.078,35.2,38.5
+purch_share,0 (lags only),66,-0.98,0.82,0.726,,0.0
+purch_share,0.05,66,3.95,1.41,0.318,0.15,0.0
+purch_share,0.2,66,3.39,2.0,0.348,0.08,0.0

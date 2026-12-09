@@ -1,0 +1,8 @@
+# Finnish Energy files are not redistributable: see data/raw/README.md
+data/raw/**/*.xls
+data/raw/**/*.xlsx
+data/raw/**/*.pdf
+data/processed/*.csv
+__pycache__/
+.venv/
+.DS_Store

@@ -1,0 +1,17 @@
+spec,covariate,mantsala,synthetic,donor_mean
+"S0 outcome-only, 81 donors",log_supply,3.7256,2.768,4.2643
+"S0 outcome-only, 81 donors",sh_gas,0.9001,0.0,0.1024
+"S0 outcome-only, 81 donors",purch_share,0.0,0.2659,0.5236
+"S0 outcome-only, 81 donors",density_mwh_m,1.3404,0.9506,1.7695
+"S1 outcome-only, complete-covariate donors",log_supply,3.7256,3.2234,4.2547
+"S1 outcome-only, complete-covariate donors",sh_gas,0.9001,0.0,0.104
+"S1 outcome-only, complete-covariate donors",purch_share,0.0,0.4502,0.5166
+"S1 outcome-only, complete-covariate donors",density_mwh_m,1.3404,1.4919,1.7695
+"S2 covariates + 11 lags, equal V",log_supply,3.7256,3.5106,4.2547
+"S2 covariates + 11 lags, equal V",sh_gas,0.9001,0.7087,0.104
+"S2 covariates + 11 lags, equal V",purch_share,0.0,0.065,0.5166
+"S2 covariates + 11 lags, equal V",density_mwh_m,1.3404,1.6564,1.7695
+"S4 covariates + pre-mean + 3 lags, equal V",log_supply,3.7256,3.5112,4.2547
+"S4 covariates + pre-mean + 3 lags, equal V",sh_gas,0.9001,0.709,0.104
+"S4 covariates + pre-mean + 3 lags, equal V",purch_share,0.0,0.065,0.5166
+"S4 covariates + pre-mean + 3 lags, equal V",density_mwh_m,1.3404,1.6566,1.7695

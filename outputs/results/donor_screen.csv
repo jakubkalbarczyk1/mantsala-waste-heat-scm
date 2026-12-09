@@ -1,0 +1,16 @@
+nid,last_own_production_year,reported_in,max_hr_share_2019_2024,status,source
+019.03,,019.01,0.0644528513380972,"passes (successor hr > 0, approximation)","Reposaari is a district of Pori; reported in Pori Energia, Pori"
+033.02,2014.0,033,0.3472891566265059,"screened, fails 10% cutoff",Kälviä merged into Kokkola (2009); reported in Kokkolan Energia company total
+034.01,2016.0,034.12,0.076,"passes (successor hr > 0, approximation)","Juankoski merged into Kuopio (2017); reported in Savon Voima, Kuopio from 2017 (supply 38 -> 57 GWh, Juankoski's ~18 GWh)"
+038.02,,038,0.0,passes (successor hr = 0),"Kouvola taajama reported in KSS Lämpö, Kouvola"
+062,2018.0,,,unscreenable: dropped,no production rows for 2019-2024 under any network
+070.02,,070 / 070.01,0.2004370282081843,"screened, fails 10% cutoff","Muurola is in Rovaniemi; reported in Napapiirin Energia ja Vesi / Neve, Rovaniemi"
+071.02,,071,0.0250617049553825,"passes (successor hr > 0, approximation)",Peräseinäjoki reported in Seinäjoen Energia company total
+085.03,,085,0.0655129789864029,"passes (successor hr > 0, approximation)",Suomu reported in Kemijärven Energia ja Vesi company total
+120,,,,unscreenable: dropped,no production rows for 2019-2024 under any network
+121,,,,unscreenable: dropped,no production rows for 2019-2024 under any network
+152.14,,152.24,0.0,passes (successor hr = 0),"Reijola reported in Nevel, Joensuu (Hammaslahti, Reijola) from 2020"
+161.05,,,,unscreenable: dropped,no production rows for 2019-2024 under any network
+161.12,2014.0,161.08,0.0,passes (successor hr = 0),"Tervakoski is in Janakkala; reported in Loimua, Janakkala"
+161.13,,,,unscreenable: dropped,no production rows for 2019-2024 under any network
+161.14,2014.0,161.03,0.1437813021702838,"screened, fails 10% cutoff","Lammi merged into Hämeenlinna (2009); reported in Loimua, Hämeenlinna"

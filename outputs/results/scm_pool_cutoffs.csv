@@ -1,0 +1,10 @@
+pool,n_donors,pre_rmspe,att_eur_mwh,post_rmspe,p_value,n_placebos_5x,p_value_all,n_placebos_perfect_fit
+Full pool,122,0.486,-0.93,1.941,0.759,111,0.78,23
+Exclude hr_share > 5%,58,0.795,3.18,3.399,0.345,54,0.373,3
+Exclude hr_share > 10%,73,0.487,-1.0,1.952,0.662,64,0.689,8
+Exclude hr_share > 15%,92,0.487,-1.0,1.952,0.679,83,0.699,19
+"Clean, own production data only",66,1.0,3.73,4.075,0.27,62,0.284,6
+"Clean, zero-hr successors only",69,0.699,2.43,2.673,0.547,63,0.557,6
+"Clean, without Juankoski (034.01)",72,0.696,2.44,2.708,0.545,65,0.562,8
+"Clean, unscreened kept (pre-2026-12-02)",81,0.219,1.19,2.568,0.633,59,0.683,12
+"Full, unscreened kept (pre-2026-12-02)",127,0.183,1.64,2.949,0.521,93,0.594,26

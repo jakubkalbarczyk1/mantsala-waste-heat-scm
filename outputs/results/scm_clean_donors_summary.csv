@@ -1,0 +1,4 @@
+check,n_donors,n_periods,att_eur_mwh,pre_rmspe,post_rmspe,ratio,p_value,n_placebos,p_value_all
+Full pool (baseline),127,24,1.64,0.1832,2.9492,16.1,0.521,93,0.594
+Exclude hr_share > 10%,81,24,1.19,0.2191,2.5676,11.72,0.633,59,0.683
+Exclude hr_share growth > 10pp,95,24,1.64,0.1832,2.949,16.1,0.523,64,0.594
