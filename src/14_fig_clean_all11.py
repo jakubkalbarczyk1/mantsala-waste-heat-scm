@@ -9,9 +9,9 @@ fit,clean,TREATED,PRE,POST,S=ns['fit'],ns['clean'],ns['TREATED'],ns['PRE'],ns['P
 import donor_screen as ds
 clean=ds.clean_pool(sorted(c for c in S.columns if c!=TREATED),0.10); assert len(clean)==73
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-all11=[('price',[y],'mean') for y in ns['PRE_LAGS']]; jan5=[('price',[y],'mean') for y in [2011.0,2012.0,2013.0,2014.0,2015.0]]
-r=fit(TREATED,clean,[],all11,False,V=[1/11]*11); r5=fit(TREATED,clean,[],jan5,False,V=[0.2]*5)
-syn=S[TREATED]-r['gaps']; syn5=S[TREATED]-r5['gaps']
+all11=[('price',[y],'mean') for y in ns['PRE_LAGS']]
+r=fit(TREATED,clean,[],all11,False,V=[1/11]*11)
+syn=S[TREATED]-r['gaps']
 pl=[]; ratios=[]
 for c in clean:
     q=fit(c,[x for x in clean if x!=c]+[TREATED],[],all11,False,V=[1/11]*11)
@@ -23,8 +23,7 @@ ratios=np.array(ratios); p_5x,p_all,_=sc.placebo_p(r['post'],r['pre'],ratios[:,0
 x=S.index
 fig,(a,b)=plt.subplots(1,2,figsize=(13,4.8),gridspec_kw=dict(width_ratios=[1.25,1]))
 a.plot(x,S[TREATED],color='#111',lw=2.2,label='Mäntsälä')
-a.plot(x,syn,color='#d62728',lw=2,ls='--',label=f'Synthetic, all 11 pre-periods (pre-RMSPE {r["pre"]:.2f})')
-a.plot(x,syn5,color='#999',lw=1.3,ls=':',label=f'Synthetic, 5 January lags (pre-RMSPE {r5["pre"]:.2f})')
+a.plot(x,syn,color='#d62728',lw=2,ls='--',label=f'Synthetic Mäntsälä (pre-RMSPE {r["pre"]:.2f})')
 a.axvline(2016,color='#666',ls=':',lw=1); a.text(2016.1,88.5,'waste heat\nintegration',fontsize=8,color='#555',va='bottom')
 a.set_title(f'Type III DH price, Mäntsälä vs synthetic ({len(clean)} screened clean donors)',fontsize=11,loc='left')
 a.set_ylabel('€/MWh incl. VAT'); a.grid(alpha=.25); a.legend(fontsize=8.5,frameon=False,loc='lower right')

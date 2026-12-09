@@ -69,6 +69,7 @@ a single step from inside `src/` once the steps before it have run (for example
 | 14–21 | Final specification: figures, balance table, donor-pool cut-offs and minimum detectable effect, robustness, covariate screen, prediction intervals, placebo figures | `outputs/` |
 | 22 | Energy-fee-only outcome | `outputs/results/scm_energy_fee.*` |
 | 23 | Replication check: `scpi_pkg` against an independent `scipy` solver | `outputs/results/replication_check.*` |
+| 24–25 | Paper Figure 1 (heat sources and price in Mäntsälä) and Table 1 (descriptive statistics) | `outputs/figures/mantsala_context.png`, `outputs/results/descriptives_table.*` |
 
 ## List of figures and tables
 
@@ -76,11 +77,13 @@ Numbering follows the submitted paper.
 
 | Paper | File | Made by |
 |---|---|---|
+| Figure 1 | `outputs/figures/mantsala_context.png` | `src/24_fig_mantsala_context.py` |
 | Figure 2 | `outputs/figures/scm_clean_all11.png` | `src/14_fig_clean_all11.py` |
 | Figure 3 | `outputs/figures/scm_clean_hr10_gaps.png` | `src/21_fig_clean_placebos.py` |
 | Figure 4 | `outputs/figures/scm_clean_hr10_placebo.png` | `src/21_fig_clean_placebos.py` |
 | Figure 5 | `outputs/figures/scm_clean_hr10_ratios.png` | `src/21_fig_clean_placebos.py` |
 | Figure 6 | `outputs/figures/scpi_intervals.png` | `src/20_scpi_intervals.py` |
+| Table 1 | `outputs/results/descriptives_table.md` | `src/25_descriptives_table.py` |
 | Table 2 | `outputs/results/scm_balance_table.md` | `src/15_scm_balance_table.py` |
 | Table 3 | `outputs/results/scm_balance_weights.csv` | `src/15_scm_balance_table.py` |
 | Table 4 | `outputs/results/scm_robustness_clean.md`, `outputs/results/scm_pool_cutoffs.md` | `src/18_scm_robustness_clean.py`, `src/16_scm_pool_cutoffs_mde.py` |
