@@ -236,3 +236,25 @@ and Mynämäki (0.111). Leave-one-out ranges: −1.10 to +3.64 (clean) and −1.
 Juankoski's own screen: its own rows to 2016 (max 6.2%) and the merged Kuopio network 034.12 from 2017
 (max 7.6%); see "Donor screening" above. Decision: reported in the robustness section as the biggest
 single sensitivity, with this explanation.
+
+## scpi prediction intervals dropped (decision 2026-12-12)
+
+**Decision (Jakub).** The paper's design is Abadie–Diamond–Hainmueller synthetic control with in-space
+placebo inference (post-RMSPE, 5× pre-fit filter) and a minimum detectable effect. The scpi prediction
+intervals (Cattaneo, Feng & Titiunik 2021) come from a different inference framework and are likely too
+narrow with 11 pre-periods (scpi_pkg reduces its error model to polynomial order 0, and the error
+variance is estimated from 11 periods on a tight fit). They are dropped from the paper and the pipeline:
+step 20 is removed from `run_pipeline.py` and its script moved to `archive/20_scpi_intervals.py`. The
+scpi_pkg solver stays: every SCM fit still uses it (`src/scm_scpi.py`).
+
+**Last results before removal** (main spec, full-coverage screen; 95% in-sample + 95% out-of-sample,
+misspecification allowed, Gaussian bounds, 200 simulations, fixed seed; by the theory the combined
+interval's guaranteed coverage is at least 90%):
+
+| Pool | Donors | Mean gap interval (€/MWh) | Post periods excluding 0 (of 13) |
+|---|---:|---|---|
+| Clean | 75 | [−9.09, +1.28] | 5, all below 0 (Jan 2016, Jul 2016, Jan 2017, Jul 2017, Jan 2022) |
+| Full | 120 | [−15.63, +1.25] | 5, all below 0 (same periods) |
+
+Sensitivity grid (clean, 12 settings): mean intervals from [−8.90, +1.33] to [−9.20, +1.34]; 5 of 13
+below 0 in every setting.

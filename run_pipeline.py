@@ -1,6 +1,6 @@
 """Run the full pipeline, raw files -> all results, in order: python run_pipeline.py
-Steps 08-20 run thousands of SCM fits, all with scpi_pkg (Cattaneo, Feng, Palomba & Titiunik) through
-src/scm_scpi.py. Step 20 computes scpi_pkg prediction intervals for the main specification."""
+Steps 08-19 run thousands of SCM fits, all with scpi_pkg (Cattaneo, Feng, Palomba & Titiunik) through
+src/scm_scpi.py. Step 20 (scpi prediction intervals) was dropped on 2026-12-12 and moved to archive/."""
 import subprocess, sys
 from pathlib import Path
 
@@ -28,7 +28,6 @@ STEPS = [
     ["17_scm_cutoff_jump.py"],
     ["18_scm_robustness_clean.py"],   # reads step 15's covariates-as-predictors row
     ["19_covariate_screen.py"],
-    ["20_scpi_intervals.py"],         # + interval sensitivity grid
     ["21_fig_clean_placebos.py"],     # main-spec placebo / test-statistic / gap figures
     ["22_scm_energy_fee.py"],         # energy-fee-only outcome
     ["23_replication_check.py"],      # scpi_pkg vs step 06's scipy solver

@@ -36,11 +36,11 @@ SHA-256 checksum. [`DATA_NOTES.md`](DATA_NOTES.md) documents how the files are p
 - Packages: [`requirements.txt`](requirements.txt) pins the direct dependencies, and
   [`requirements-lock.txt`](requirements-lock.txt) records the exact environment the results were
   produced with.
-- Runtime: about 9 minutes for the full pipeline (8 min 43 s on the test machine). Steps 08–20 run thousands of synthetic control fits
+- Runtime: about 9 minutes for the full pipeline (8 min 43 s on the test machine). Steps 08–19 run thousands of synthetic control fits
   and take most of the time.
 - Disk: under 50 MB including the data.
 
-The results are deterministic. A run from the raw files in a fresh environment (2026-12-10) reproduced every file in `outputs/` byte for byte. After the donor-screen update of 2026-12-11 (heat recovery checked in every year 2016–2022; see `DATA_NOTES.md`, "Donor screening"), a second run from the raw files (8 min 37 s, same package versions) again reproduced every file in `outputs/` byte for byte.
+The results are deterministic. A run from the raw files in a fresh environment (2026-12-10) reproduced every file in `outputs/` byte for byte. After the donor-screen update of 2026-12-11 (heat recovery checked in every year 2016–2022; see `DATA_NOTES.md`, "Donor screening"), a second run from the raw files (8 min 37 s, same package versions) again reproduced every file in `outputs/` byte for byte. After the prediction intervals (former step 20) were dropped on 2026-12-12, a third run from the raw files (6 min 1 s) did the same.
 
 ## Instructions
 
@@ -66,7 +66,7 @@ a single step from inside `src/` once the steps before it have run (for example
 | 04 | Build the balanced outcome panels | `data/processed/series_*.csv` |
 | 05–07 | First look, exploratory fit, sanity checks | `outputs/` |
 | 08–13b | Main fits, robustness, covariates, specification search, placebo tests on lag sets | `outputs/results/` |
-| 14–21 | Final specification: figures, balance table, donor-pool cut-offs and minimum detectable effect, robustness, covariate screen, prediction intervals, placebo figures | `outputs/` |
+| 14–21 | Final specification: figures, balance table, donor-pool cut-offs and minimum detectable effect, robustness, covariate screen, placebo figures (there is no step 20) | `outputs/` |
 | 22 | Energy-fee-only outcome | `outputs/results/scm_energy_fee.*` |
 | 23 | Replication check: `scpi_pkg` against an independent `scipy` solver | `outputs/results/replication_check.*` |
 | 24–25 | Paper Figure 1 (heat sources and price in Mäntsälä) and Table 1 (descriptive statistics) | `outputs/figures/mantsala_context.png`, `outputs/results/descriptives_table.*` |
@@ -82,14 +82,12 @@ Numbering follows the submitted paper.
 | Figure 3 | `outputs/figures/scm_clean_hr10_gaps.png` | `src/21_fig_clean_placebos.py` |
 | Figure 4 | `outputs/figures/scm_clean_hr10_placebo.png` | `src/21_fig_clean_placebos.py` |
 | Figure 5 | `outputs/figures/scm_clean_hr10_ratios.png` | `src/21_fig_clean_placebos.py` |
-| Figure 6 | `outputs/figures/scpi_intervals.png` | `src/20_scpi_intervals.py` |
 | Table 1 | `outputs/results/descriptives_table.md` | `src/25_descriptives_table.py` |
 | Table 2 | `outputs/results/scm_balance_table.md` | `src/15_scm_balance_table.py` |
 | Table 3 | `outputs/results/scm_balance_weights.csv` | `src/15_scm_balance_table.py` |
 | Table 4 | `outputs/results/scm_robustness_clean.md`, `outputs/results/scm_pool_cutoffs.md` | `src/18_scm_robustness_clean.py`, `src/16_scm_pool_cutoffs_mde.py` |
 | Appendix | `outputs/results/donor_screen.md` | `src/donor_screen.py` |
 | Appendix | `outputs/results/scm_pool_mde.csv` | `src/16_scm_pool_cutoffs_mde.py` |
-| Appendix | `outputs/results/scpi_intervals_sensitivity.md` | `src/20_scpi_intervals.py` |
 | Appendix | `outputs/results/replication_check.md` | `src/23_replication_check.py` |
 | Appendix | `outputs/results/scm_energy_fee.md` | `src/22_scm_energy_fee.py` |
 
@@ -106,8 +104,6 @@ are not covered by either license. To cite this package, use [`CITATION.cff`](CI
 
 - Abadie, A., Diamond, A., & Hainmueller, J. (2010). Synthetic control methods for comparative case
   studies. *Journal of the American Statistical Association*, 105(490), 493–505.
-- Cattaneo, M. D., Feng, Y., & Titiunik, R. (2021). Prediction intervals for synthetic control
-  methods. *Journal of the American Statistical Association*, 116(536), 1865–1880.
 - Cattaneo, M. D., Feng, Y., Palomba, F., & Titiunik, R. `scpi_pkg` 4.0.0 (Python package).
   <https://pypi.org/project/scpi-pkg/>
 - Finnish Energy (Energiateollisuus ry). District heating price statistics, 1999–2026. energia.fi.

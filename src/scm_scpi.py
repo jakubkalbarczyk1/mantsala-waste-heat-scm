@@ -14,7 +14,8 @@ Every SCM step in the pipeline fits weights through `fit()` below, so the estima
 - Gaps: computed for every period in the panel as treated - donors @ w, because scpi_pkg only
   returns fitted values for the periods it was given.
 
-Prediction intervals (scpi_pkg's `scpi`) are in `intervals()`, used by step 20.
+Prediction intervals (scpi_pkg's `scpi`) are in `intervals()`, used only by archive/20_scpi_intervals.py
+(dropped from the pipeline 2026-12-12; kept so the archived script still runs).
 """
 import warnings
 import numpy as np
