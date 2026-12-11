@@ -1,7 +1,7 @@
 """Step 21: main-spec placebo figures (regenerates the scm_clean_hr10_* figures, which since commit e32c5eb had
 no generating script and showed the old January-lag spec).
 
-Main spec: 73 screened clean donors (src/donor_screen.py), all 11 pre-period prices, equal V, scpi_pkg simplex
+Main spec: 75 screened clean donors (src/donor_screen.py), all 11 pre-period prices, equal V, scpi_pkg simplex
 weights; inference on post-period RMSPE among placebos with pre-RMSPE <= 5x Mäntsälä's (src/scm_scpi.py).
 
 Output: outputs/figures/scm_clean_hr10_gaps.png     (Mäntsälä's gap: actual - synthetic)
@@ -20,8 +20,8 @@ from config import FIGURES, TREATED
 s16 = importlib.import_module("16_scm_pool_cutoffs_mde")
 S, PRE, POST = s16.S, s16.PRE, s16.POST
 POOL = s16.clean_pool(s16.donors, 0.10)
-assert len(POOL) == 73
-FOOT = (f"Type III price. {len(POOL)} screened clean donors (hr_share ≤ 10% in 2019–2024), all 11 semiannual prices "
+assert len(POOL) == 75
+FOOT = (f"Type III price. {len(POOL)} screened clean donors (hr_share ≤ 10% in every year 2016–2022), all 11 semiannual prices "
         "Jul 2010 – Jul 2015, equal V, scpi_pkg simplex weights.")
 
 

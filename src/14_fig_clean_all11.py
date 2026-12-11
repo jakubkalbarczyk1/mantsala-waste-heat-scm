@@ -1,4 +1,4 @@
-"""Step 14: main figure: clean-donor SCM (73 screened donors, src/donor_screen.py), all 11 pre-period prices.
+"""Step 14: main figure: clean-donor SCM (75 screened donors, src/donor_screen.py), all 11 pre-period prices.
 Output: outputs/figures/scm_clean_all11.png
 """
 import sys, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
@@ -7,7 +7,7 @@ ns={'__name__':'m'}; exec(compile(open(__import__('pathlib').Path(__file__).with
 fit,clean,TREATED,PRE,POST,S=ns['fit'],ns['clean'],ns['TREATED'],ns['PRE'],ns['POST'],ns['S']
 # main-spec pool (2026-12-02): screened clean donors from src/donor_screen.py, not step 12's 81-donor pool
 import donor_screen as ds
-clean=ds.clean_pool(sorted(c for c in S.columns if c!=TREATED),0.10); assert len(clean)==73
+clean=ds.clean_pool(sorted(c for c in S.columns if c!=TREATED),0.10); assert len(clean)==75
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 all11=[('price',[y],'mean') for y in ns['PRE_LAGS']]
 r=fit(TREATED,clean,[],all11,False,V=[1/11]*11)

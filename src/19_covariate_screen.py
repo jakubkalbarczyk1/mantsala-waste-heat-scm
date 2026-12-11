@@ -32,9 +32,9 @@ S = S.loc[S.index <= POST_END]
 PRE = [p for p in S.index if p < TREATMENT_PERIOD]
 
 prod = pd.read_csv(PROCESSED / "production_panel.csv", dtype={"nid": str, "price_nid": str})
-# main-spec clean pool: screened donors (src/donor_screen.py) with hr_share <= 10% in 2019-2024
+# main-spec clean pool: screened donors (src/donor_screen.py) with hr_share <= 10% in every year 2016-2022 (covered in all 7 years)
 donors = ds.clean_pool([d for d in sorted(S.columns) if d != T], 0.10)
-assert len(donors) == 73
+assert len(donors) == 75
 
 prod["log_supply"] = np.log(prod.supply_gwh.where(prod.supply_gwh > 0))
 prod["sh_oil_coal"] = prod.sh_oil + prod.sh_coal

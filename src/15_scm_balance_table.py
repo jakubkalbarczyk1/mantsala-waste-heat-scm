@@ -1,7 +1,7 @@
 """Step 15: covariate balance table for the synthetic Mäntsälä behind the headline estimate.
 
 Rebuilt 2026-11-08 (docs/COVARIATES.md). The table describes the MAIN-SPEC synthetic: scpi_pkg weights
-from step 16's fit (73 screened clean donors, all 11 pre-period prices, equal V), applied to each kept
+from step 16's fit (75 screened clean donors, all 11 pre-period prices, equal V), applied to each kept
 covariate over the donors that have it. Columns: Mäntsälä, synthetic (weights renormalised over the
 donors with data), unweighted donor-pool mean, and the share of synthetic weight with data.
 Covariate set and measurement rules come from step 19 (cov_values, KEPT): 2010-2015 averages;
@@ -37,7 +37,7 @@ s16 = importlib.import_module("16_scm_pool_cutoffs_mde")
 s19 = importlib.import_module("19_covariate_screen")
 S, PRE, POST = s16.S, s16.PRE, s16.POST
 POOL = s16.clean_pool(s16.donors, 0.10)
-assert len(POOL) == 73
+assert len(POOL) == 75
 
 LABELS = {"log_supply": ("Log heat supply", "log GWh"), "chp": ("CHP production", "share of years"),
           "density_mwh_m": ("Heat density", "MWh/m"),

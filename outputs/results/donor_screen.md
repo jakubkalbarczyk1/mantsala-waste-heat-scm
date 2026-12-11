@@ -1,19 +1,25 @@
-| Donor | Last own production year | Reported in (2019–2024) | Max hr_share 2019–2024 | Status | Source |
-|---|---:|---|---:|---|---|
-| 019.03 | – | 019.01 | 6.4% | passes (successor hr > 0, approximation) | Reposaari is a district of Pori; reported in Pori Energia, Pori |
-| 033.02 | 2014 | 033 | 34.7% | screened, fails 10% cutoff | Kälviä merged into Kokkola (2009); reported in Kokkolan Energia company total |
-| 034.01 | 2016 | 034.12 | 7.6% | passes (successor hr > 0, approximation) | Juankoski merged into Kuopio (2017); reported in Savon Voima, Kuopio from 2017 (supply 38 -> 57 GWh, Juankoski's ~18 GWh) |
-| 038.02 | – | 038 | 0.0% | passes (successor hr = 0) | Kouvola taajama reported in KSS Lämpö, Kouvola |
-| 062 | 2018 | – | – | unscreenable: dropped | no production rows for 2019-2024 under any network |
-| 070.02 | – | 070 / 070.01 | 20.0% | screened, fails 10% cutoff | Muurola is in Rovaniemi; reported in Napapiirin Energia ja Vesi / Neve, Rovaniemi |
-| 071.02 | – | 071 | 2.5% | passes (successor hr > 0, approximation) | Peräseinäjoki reported in Seinäjoen Energia company total |
-| 085.03 | – | 085 | 6.6% | passes (successor hr > 0, approximation) | Suomu reported in Kemijärven Energia ja Vesi company total |
-| 120 | – | – | – | unscreenable: dropped | no production rows for 2019-2024 under any network |
-| 121 | – | – | – | unscreenable: dropped | no production rows for 2019-2024 under any network |
-| 152.14 | – | 152.24 | 0.0% | passes (successor hr = 0) | Reijola reported in Nevel, Joensuu (Hammaslahti, Reijola) from 2020 |
-| 161.05 | – | – | – | unscreenable: dropped | no production rows for 2019-2024 under any network |
-| 161.12 | 2014 | 161.08 | 0.0% | passes (successor hr = 0) | Tervakoski is in Janakkala; reported in Loimua, Janakkala |
-| 161.13 | – | – | – | unscreenable: dropped | no production rows for 2019-2024 under any network |
-| 161.14 | 2014 | 161.03 | 14.4% | screened, fails 10% cutoff | Lammi merged into Hämeenlinna (2009); reported in Loimua, Hämeenlinna |
+| Donor | Name | Years covered | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | Max hr_share 2016–2022 | Status | Successor years | Source |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|
+| 019.03 | – | 7 | 0.0% | 2.2% | 4.2% | 5.2% | 5.0% | 6.4% | 4.1% | 6.4% | clean | 2016: 019.01, 2017: 019.01, 2018: 019.01, 2019: 019.01, 2020: 019.01, 2021: 019.01, 2022: 019.01 | Reposaari is a district of Pori; reported in Pori Energia, Pori |
+| 033.02 | Kokkolan Energia, Kälviä | 7 | 0.0% | 0.0% | 0.0% | 0.0% | 34.7% | 31.1% | 28.6% | 34.7% | fails 10% cutoff | 2016: 033, 2017: 033, 2018: 033, 2019: 033, 2020: 033, 2021: 033, 2022: 033 | Kälviä merged into Kokkola (2009); reported in Kokkolan Energia company total |
+| 034.01 | Savon Voima Oyj, Juankoski | 7 | 6.2% | 4.6% | 5.6% | 5.7% | 7.5% | 6.8% | 6.9% | 7.5% | clean | 2017: 034.12, 2018: 034.12, 2019: 034.12, 2020: 034.12, 2021: 034.12, 2022: 034.12 | Juankoski merged into Kuopio (2017): own rows to 2016, then reported in Savon Voima, Kuopio (034.12 supply 38 -> 57 GWh in 2017, Juankoski's ~18 GWh) |
+| 038.02 | – | 7 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | clean | 2016: 038, 2017: 038, 2018: 038, 2019: 038, 2020: 038, 2021: 038, 2022: 038 | Kouvola taajama reported in KSS Lämpö, Kouvola |
+| 062 | Lapuan Energia Oy | 3 ⚠ | 9.0% | 10.4% | 8.4% | – | – | – | – | 10.4% | unscreenable: covered 3 of 7 years, dropped | – | – |
+| 070.02 | – | 7 | 18.9% | 18.5% | 18.9% | 18.9% | 20.0% | 18.0% | 13.2% | 20.0% | fails 10% cutoff | 2016: 070/070.01, 2017: 070/070.01, 2018: 070/070.01, 2019: 070/070.01, 2020: 070/070.01, 2021: 070/070.01, 2022: 070/070.01 | Muurola is in Rovaniemi; reported in Napapiirin Energia ja Vesi / Neve, Rovaniemi |
+| 071.02 | – | 7 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 2.5% | 2.5% | clean | 2016: 071, 2017: 071, 2018: 071, 2019: 071, 2020: 071, 2021: 071, 2022: 071 | Peräseinäjoki reported in Seinäjoen Energia company total |
+| 085.03 | – | 7 | 6.6% | 7.6% | 6.3% | 6.6% | 3.6% | 3.1% | 0.6% | 7.6% | clean | 2016: 085, 2017: 085, 2018: 085, 2019: 085, 2020: 085, 2021: 085, 2022: 085 | Suomu reported in Kemijärven Energia ja Vesi company total |
+| 120 | – | 0 | – | – | – | – | – | – | – | – | unscreenable: no data, dropped | – | – |
+| 121 | – | 0 | – | – | – | – | – | – | – | – | unscreenable: no data, dropped | – | – |
+| 141.02 | Oulun Seudun Sähkö, Muhos | 7 | 0.0% | 0.0% | 0.0% | 0.4% | 9.1% | 7.8% | 9.7% | 9.7% | clean | 2016: 141, 2017: 141, 2018: 141, 2019: 141 | Muhos: own rows from 2020; 2016-2019 inside the Oulun Seudun Sähkö company total (2020 total 150.3 GWh = sum of Lumijoki, Muhos, Tyrnävä, Liminka, Kempele) |
+| 141.03 | Oulun Seudun Sähkö, Tyrnävä | 7 | 0.0% | 0.0% | 0.0% | 0.4% | 0.0% | 1.8% | 1.9% | 1.9% | clean | 2016: 141, 2017: 141, 2018: 141, 2019: 141 | Tyrnävä: own rows from 2020; 2016-2019 inside the Oulun Seudun Sähkö company total |
+| 141.04 | Oulun Seudun Sähkö, Liminka | 7 | 0.0% | 0.0% | 0.0% | 0.4% | 0.5% | 0.4% | 0.5% | 0.5% | clean | 2016: 141, 2017: 141, 2018: 141, 2019: 141 | Liminka: own rows from 2020; 2016-2019 inside the Oulun Seudun Sähkö company total |
+| 141.05 | Oulun Seudun Sähkö, Kempele | 7 | 0.0% | 0.0% | 0.0% | 0.4% | 0.0% | 0.0% | 0.0% | 0.4% | clean | 2016: 141, 2017: 141, 2018: 141, 2019: 141 | Kempele: own rows from 2020; 2016-2019 inside the Oulun Seudun Sähkö company total |
+| 147.07 | Lempeä Lämpö Oy, Pertunmaa | 3 ⚠ | – | – | – | – | 0.0% | 0.0% | 0.0% | 0.0% | unscreenable: covered 3 of 7 years, dropped | – | – |
+| 152.13 | Nevel Oy, Hammaslahti | 7 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | clean | 2020: 152.24, 2021: 152.24, 2022: 152.24 | Hammaslahti: own rows 2016-2019 (Vapo / Nevel), then reported in Nevel, Joensuu (Hammaslahti, Reijola) from 2020 |
+| 152.14 | – | 3 ⚠ | – | – | – | – | 0.0% | 0.0% | 0.0% | 0.0% | unscreenable: covered 3 of 7 years, dropped | 2020: 152.24, 2021: 152.24, 2022: 152.24 | Reijola reported in Nevel, Joensuu (Hammaslahti, Reijola) from 2020. No row in 2016-2019: not named, and Vapo's 2016-2019 company total equals the sum of its listed networks |
+| 161.05 | – | 0 | – | – | – | – | – | – | – | – | unscreenable: no data, dropped | – | – |
+| 161.12 | Elenia Lämpö Oy, Janakkala - Tervakoski | 7 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | clean | 2016: 161.08, 2017: 161.08, 2018: 161.08, 2019: 161.08, 2020: 161.08, 2021: 161.08, 2022: 161.08 | Tervakoski is in Janakkala; reported in Elenia Lämpö / Loimua, Janakkala (own rows stop 2014) |
+| 161.13 | – | 0 | – | – | – | – | – | – | – | – | unscreenable: no data, dropped | – | – |
+| 161.14 | Elenia Lämpö Oy, Lammi | 7 | 8.6% | 8.6% | 9.0% | 8.8% | 13.0% | 14.3% | 11.5% | 14.3% | fails 10% cutoff | 2016: 161.03, 2017: 161.03, 2018: 161.03, 2019: 161.03, 2020: 161.03, 2021: 161.03, 2022: 161.03 | Lammi merged into Hämeenlinna (2009); reported in Elenia Lämpö / Loimua, Hämeenlinna |
 
-Donors in the 127-network price panel without their own production rows for 2019–2024. Screened donors: 122; clean (hr_share ≤ 10%): 73. Rule and sources: src/donor_screen.py, docs/DATA_NOTES.md.
+Donors in the 127-network price panel that do not have their own production rows in all 7 years 2016–2022 (21); the other 106 donors do, and are listed with their yearly values in donor_screen.csv. Each donor-year uses the donor's own row if it exists, otherwise the network that reports it in that year. ⚠: covered in some but not all 7 years (dropped from every pool under the full-coverage rule). Screened donors: 120; clean (hr_share ≤ 10%): 75; unscreenable: 7 (4 with no data, 3 partially covered). Rule and sources: src/donor_screen.py, docs/DATA_NOTES.md.

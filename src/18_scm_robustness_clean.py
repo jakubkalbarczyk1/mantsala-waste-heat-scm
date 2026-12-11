@@ -4,11 +4,16 @@ Every check uses the main spec (every pre-period price as a predictor, equal V, 
 on post-period RMSPE with the 5x pre-fit filter),
 fitted with scpi_pkg through step 16's fit_panel(); clean_pool() and p_value() also come from step 16,
 so all numbers are computed the same way. Placebo fits run in parallel (speed only). Each check is run on the full pool and on the same pool after the clean-pool screen
-(drop donors whose hr_share exceeds 10% in any year 2019-2024). Every pool, full and clean, first keeps only
-donors whose hr_share 2019-2024 can be checked (src/donor_screen.py, rule of 2026-12-02). Old step 09/10 outputs are left untouched.
+(drop donors whose hr_share exceeds 10% in any year 2016-2022). Every pool, full and clean, first keeps only
+donors whose hr_share can be checked in every year 2016-2022 (src/donor_screen.py, full-coverage rule of 2026-12-11).
+Old step 09/10 outputs are left untouched.
 
 Checks
   Main spec          Type III, Jul 2010 - Jan 2022, treatment Jan 2016.
+  At least one year Main spec on the 2016-2022 screen that keeps donors covered in at least one year (not
+                     all 7): 77 clean / 123 full, labelled "screen 2016–2022, at least one year covered".
+  Screen 2019-2024   Main spec on the previous screen (max hr_share 2019-2024, rule of 2026-12-02; 73 clean /
+                     122 full), labelled "screen 2019–2024 (previous main spec)".
   In-time placebo    Treatment Jan 2014, post period Jan 2014 - Jul 2015 (ends before the real
                      treatment); predictors = the 7 prices before 2014 (as step 09).
   Treatment 2017     Treatment Jan 2017, predictors = the 13 prices before 2017 (as step 09).
@@ -42,6 +47,10 @@ from config import PROCESSED, RESULTS, TREATED, TREATMENT_PERIOD, POST_END, PRE_
 warnings.filterwarnings("ignore")
 s16 = importlib.import_module("16_scm_pool_cutoffs_mde")
 fit_panel, rmspe, p_value, clean_pool, prod = s16.fit_panel, s16.rmspe, s16.p_value, s16.clean_pool, s16.prod
+OLD = "Screen 2019–2024 (previous main spec)"
+ANY = "Screen 2016–2022, at least one year covered"
+KW = {OLD: dict(old_screen=True), ANY: dict(any_year=True)}
+TERVAKOSKI = "161.12"
 MIN_DONORS = 20   # below this, flag the check as having too few donors for a meaningful placebo p
 
 
@@ -85,7 +94,11 @@ def main():
     size_nids = set(p19.price_nid)
 
     # (check, panel, full-pool donors, treatment date, post end)
+    old_full = ds.screened(sorted(c for c in S_short.columns if c != TREATED), old_screen=True)
     checks = [("Main spec", S_short, donors, TREATMENT_PERIOD, POST_END),
+              (ANY, S_short, ds.screened(sorted(c for c in S_short.columns if c != TREATED), any_year=True),
+               TREATMENT_PERIOD, POST_END),
+              (OLD, S_short, old_full, TREATMENT_PERIOD, POST_END),
               ("In-time placebo 2014", panel(S_short, TREATMENT_PERIOD - 0.5), donors, 2014.0, TREATMENT_PERIOD - 0.5),
               ("Treatment 2017", S_short, donors, 2017.0, POST_END)]
     for bt in ["I", "II"]:
@@ -104,7 +117,8 @@ def main():
 
     rows, loo_rows = [], []
     for name, S, full, treat, post_end in checks:
-        for pool_name, pool in [("Full", full), ("Clean (hr ≤ 10%)", clean_pool(full, 0.10))]:
+        clean = clean_pool(full, 0.10, **KW.get(name, {}))
+        for pool_name, pool in [("Full", full), ("Clean (hr ≤ 10%)", clean)]:
             r, w = run(S, pool, treat, post_end)
             r.update(check=name, pool=pool_name, note="too few donors" if len(pool) < MIN_DONORS else "")
             rows.append(r)
@@ -115,11 +129,11 @@ def main():
             drops = w[w > 1e-6].index.tolist()
             loo = []
             for d in drops:
-                rl, _ = run(S, [x for x in pool if x != d], treat, post_end, placebos=False)
+                rl, wl = run(S, [x for x in pool if x != d], treat, post_end, placebos=False)
                 loo.append(dict(pool=pool_name, dropped=d, weight=w[d], att=rl["att"], pre_rmspe=rl["pre_rmspe"],
-                                ratio=rl["ratio"]))
+                                ratio=rl["ratio"], tervakoski_weight=float(wl.get(TERVAKOSKI, 0.0))))
             L = pd.DataFrame(loo)
-            L["att_change"] = L.att - r["att"]
+            L.insert(len(L.columns) - 1, "att_change", L.att - r["att"])   # keep tervakoski_weight last
             lo, hi = L.loc[L.att.idxmin()], L.loc[L.att.idxmax()]
             most = L.loc[L.att_change.abs().idxmax()]
             p_lo, _ = run(S, [x for x in pool if x != lo.dropped], treat, post_end)
@@ -145,7 +159,7 @@ def main():
                          n_placebos=b.get("n_placebos", np.nan), n_placebos_5x=b.get("n_placebos_5x", np.nan),
                          note="clean pool with complete covariates; equal V"))
     R = pd.DataFrame(rows)
-    order = ["Main spec", "In-time placebo 2014", "Treatment 2017", "Leave-one-out", "Type I price", "Type II price",
+    order = ["Main spec", ANY, OLD, "In-time placebo 2014", "Treatment 2017", "Leave-one-out", "Type I price", "Type II price",
              "Long series 2002–2022", "Size-restricted (20–100 GWh)", "Demeaned, gas-majority donors",
              "Covariates as predictors (step 15)"]
     R["_o"] = R.check.map(order.index)
@@ -170,9 +184,13 @@ def main():
                       f"{t.p_value:.2f} | {t.p_value_all:.2f} |")
     loo = R[R.check == "Leave-one-out"]
     md += ["", "Main spec: Type III price, all pre-period prices as predictors, equal V, treatment Jan 2016, post period "
-           "Jan 2016 – Jan 2022. Every pool keeps only donors whose hr_share 2019–2024 can be "
-           "checked (own rows or the network reporting them after a merger; donor_screen.md). Clean pool: donors with "
-           "hr_share > 10% in any year 2019–2024 dropped, applied to each check's own donors. p: share of in-space placebos with post-period "
+           "Jan 2016 – Jan 2022. Every pool keeps only donors whose hr_share can be checked in every year "
+           "2016–2022 (own rows or, year by year, the network or company total reporting them after a merger; "
+           "donor_screen.md). Clean "
+           "pool: donors with hr_share > 10% in any year 2016–2022 dropped, applied to each check's own donors. "
+           "Screen 2019–2024 (previous main spec): the main spec with the previous screen (max hr_share 2019–2024, "
+           "own rows else the merged-into network), as reported before 2026-12-11. Screen 2016–2022, at least one year covered: "
+           "the 2016–2022 screen keeping donors covered in only some of the 7 years (rule before the full-coverage decision). p: share of in-space placebos with post-period "
            "RMSPE at least Mäntsälä's, (1 + #≥)/(1 + n), among placebos with pre-RMSPE ≤ 5× Mäntsälä's; p (all "
            "placebos): every placebo. "
            "In-time placebo 2014: post period Jan 2014 – Jul 2015. Demeaned, gas-majority: donors with > 50% gas in "

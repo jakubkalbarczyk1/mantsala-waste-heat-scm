@@ -40,7 +40,7 @@ SHA-256 checksum. [`DATA_NOTES.md`](DATA_NOTES.md) documents how the files are p
   and take most of the time.
 - Disk: under 50 MB including the data.
 
-The results are deterministic. A run from the raw files in a fresh environment (2026-12-10) reproduced every file in `outputs/` byte for byte.
+The results are deterministic. A run from the raw files in a fresh environment (2026-12-10) reproduced every file in `outputs/` byte for byte. After the donor-screen update of 2026-12-11 (heat recovery checked in every year 2016–2022; see `DATA_NOTES.md`, "Donor screening"), a second run from the raw files (8 min 37 s, same package versions) again reproduced every file in `outputs/` byte for byte.
 
 ## Instructions
 

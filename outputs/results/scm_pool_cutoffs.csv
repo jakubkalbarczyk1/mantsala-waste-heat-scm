@@ -1,10 +1,14 @@
 pool,n_donors,pre_rmspe,att_eur_mwh,post_rmspe,p_value,n_placebos_5x,p_value_all,n_placebos_perfect_fit
-Full pool,122,0.486,-0.93,1.941,0.759,111,0.78,23
-Exclude hr_share > 5%,58,0.795,3.18,3.399,0.345,54,0.373,3
-Exclude hr_share > 10%,73,0.487,-1.0,1.952,0.662,64,0.689,8
-Exclude hr_share > 15%,92,0.487,-1.0,1.952,0.679,83,0.699,19
-"Clean, own production data only",66,1.0,3.73,4.075,0.27,62,0.284,6
-"Clean, zero-hr successors only",69,0.699,2.43,2.673,0.547,63,0.557,6
-"Clean, without Juankoski (034.01)",72,0.696,2.44,2.708,0.545,65,0.562,8
+Full pool,120,0.486,-0.93,1.941,0.764,109,0.785,23
+Exclude hr_share > 5%,64,1.271,3.49,3.917,0.297,63,0.308,5
+Exclude hr_share > 10%,75,0.487,-1.0,1.952,0.687,66,0.711,9
+Exclude hr_share > 15%,93,0.487,-1.0,1.952,0.729,84,0.745,19
+"Clean, own rows in every year 2016–2022 (no successors)",64,1.28,4.51,4.961,0.188,63,0.2,7
+"Clean, zero-hr successors only",67,1.0,3.73,4.075,0.328,63,0.338,7
+"Clean, without Juankoski (034.01)",74,0.852,2.93,3.388,0.42,68,0.44,9
+"Clean, screen 2016–2022, at least one year covered",77,0.487,-1.0,1.952,0.667,68,0.692,9
+"Full, screen 2016–2022, at least one year covered",123,0.486,-0.93,1.941,0.752,112,0.774,24
+"Clean, screen 2019–2024 (previous main spec)",73,0.487,-1.0,1.952,0.662,64,0.689,8
+"Full, screen 2019–2024 (previous main spec)",122,0.486,-0.93,1.941,0.759,111,0.78,23
 "Clean, unscreened kept (pre-2026-12-02)",81,0.219,1.19,2.568,0.633,59,0.683,12
 "Full, unscreened kept (pre-2026-12-02)",127,0.183,1.64,2.949,0.521,93,0.594,26

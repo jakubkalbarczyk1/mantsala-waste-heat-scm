@@ -7,54 +7,86 @@ Full pool,all,0.1,price cut,7.79
 Full pool,all,0.1,price rise,9.65
 Full pool,all,0.05,price cut,12.71
 Full pool,all,0.05,price rise,14.56
-Exclude hr_share > 5%,pre-RMSPE <= 5x,0.1,price cut,8.67
-Exclude hr_share > 5%,pre-RMSPE <= 5x,0.1,price rise,2.3
-Exclude hr_share > 5%,pre-RMSPE <= 5x,0.05,price cut,10.41
-Exclude hr_share > 5%,pre-RMSPE <= 5x,0.05,price rise,4.05
-Exclude hr_share > 5%,all,0.1,price cut,9.46
-Exclude hr_share > 5%,all,0.1,price rise,3.1
-Exclude hr_share > 5%,all,0.05,price cut,12.42
-Exclude hr_share > 5%,all,0.05,price rise,6.05
+Exclude hr_share > 5%,pre-RMSPE <= 5x,0.1,price cut,9.41
+Exclude hr_share > 5%,pre-RMSPE <= 5x,0.1,price rise,2.43
+Exclude hr_share > 5%,pre-RMSPE <= 5x,0.05,price cut,9.98
+Exclude hr_share > 5%,pre-RMSPE <= 5x,0.05,price rise,3.01
+Exclude hr_share > 5%,all,0.1,price cut,9.85
+Exclude hr_share > 5%,all,0.1,price rise,2.87
+Exclude hr_share > 5%,all,0.05,price cut,11.22
+Exclude hr_share > 5%,all,0.05,price rise,4.24
 Exclude hr_share > 10%,pre-RMSPE <= 5x,0.1,price cut,4.66
 Exclude hr_share > 10%,pre-RMSPE <= 5x,0.1,price rise,6.66
-Exclude hr_share > 10%,pre-RMSPE <= 5x,0.05,price cut,5.18
-Exclude hr_share > 10%,pre-RMSPE <= 5x,0.05,price rise,7.18
+Exclude hr_share > 10%,pre-RMSPE <= 5x,0.05,price cut,5.4
+Exclude hr_share > 10%,pre-RMSPE <= 5x,0.05,price rise,7.4
 Exclude hr_share > 10%,all,0.1,price cut,5.53
 Exclude hr_share > 10%,all,0.1,price rise,7.53
 Exclude hr_share > 10%,all,0.05,price cut,8.78
 Exclude hr_share > 10%,all,0.05,price rise,10.78
-Exclude hr_share > 15%,pre-RMSPE <= 5x,0.1,price cut,5.18
-Exclude hr_share > 15%,pre-RMSPE <= 5x,0.1,price rise,7.18
-Exclude hr_share > 15%,pre-RMSPE <= 5x,0.05,price cut,8.06
-Exclude hr_share > 15%,pre-RMSPE <= 5x,0.05,price rise,10.07
-Exclude hr_share > 15%,all,0.1,price cut,6.02
-Exclude hr_share > 15%,all,0.1,price rise,8.02
-Exclude hr_share > 15%,all,0.05,price cut,12.62
-Exclude hr_share > 15%,all,0.05,price rise,14.62
-"Clean, own production data only",pre-RMSPE <= 5x,0.1,price cut,8.73
-"Clean, own production data only",pre-RMSPE <= 5x,0.1,price rise,1.27
-"Clean, own production data only",pre-RMSPE <= 5x,0.05,price cut,10.26
-"Clean, own production data only",pre-RMSPE <= 5x,0.05,price rise,2.81
-"Clean, own production data only",all,0.1,price cut,9.91
-"Clean, own production data only",all,0.1,price rise,2.45
-"Clean, own production data only",all,0.05,price cut,11.49
-"Clean, own production data only",all,0.05,price rise,4.03
-"Clean, zero-hr successors only",pre-RMSPE <= 5x,0.1,price cut,8.56
-"Clean, zero-hr successors only",pre-RMSPE <= 5x,0.1,price rise,3.69
-"Clean, zero-hr successors only",pre-RMSPE <= 5x,0.05,price cut,9.08
-"Clean, zero-hr successors only",pre-RMSPE <= 5x,0.05,price rise,4.21
-"Clean, zero-hr successors only",all,0.1,price cut,8.71
-"Clean, zero-hr successors only",all,0.1,price rise,3.84
-"Clean, zero-hr successors only",all,0.05,price cut,10.29
-"Clean, zero-hr successors only",all,0.05,price rise,5.42
-"Clean, without Juankoski (034.01)",pre-RMSPE <= 5x,0.1,price cut,8.55
-"Clean, without Juankoski (034.01)",pre-RMSPE <= 5x,0.1,price rise,3.67
-"Clean, without Juankoski (034.01)",pre-RMSPE <= 5x,0.05,price cut,9.08
-"Clean, without Juankoski (034.01)",pre-RMSPE <= 5x,0.05,price rise,4.19
-"Clean, without Juankoski (034.01)",all,0.1,price cut,8.74
-"Clean, without Juankoski (034.01)",all,0.1,price rise,3.86
-"Clean, without Juankoski (034.01)",all,0.05,price cut,11.68
-"Clean, without Juankoski (034.01)",all,0.05,price rise,6.8
+Exclude hr_share > 15%,pre-RMSPE <= 5x,0.1,price cut,5.46
+Exclude hr_share > 15%,pre-RMSPE <= 5x,0.1,price rise,7.46
+Exclude hr_share > 15%,pre-RMSPE <= 5x,0.05,price cut,12.64
+Exclude hr_share > 15%,pre-RMSPE <= 5x,0.05,price rise,14.64
+Exclude hr_share > 15%,all,0.1,price cut,6.76
+Exclude hr_share > 15%,all,0.1,price rise,8.76
+Exclude hr_share > 15%,all,0.05,price cut,13.15
+Exclude hr_share > 15%,all,0.05,price rise,15.15
+"Clean, own rows in every year 2016–2022 (no successors)",pre-RMSPE <= 5x,0.1,price cut,9.46
+"Clean, own rows in every year 2016–2022 (no successors)",pre-RMSPE <= 5x,0.1,price rise,0.44
+"Clean, own rows in every year 2016–2022 (no successors)",pre-RMSPE <= 5x,0.05,price cut,10.93
+"Clean, own rows in every year 2016–2022 (no successors)",pre-RMSPE <= 5x,0.05,price rise,1.9
+"Clean, own rows in every year 2016–2022 (no successors)",all,0.1,price cut,10.35
+"Clean, own rows in every year 2016–2022 (no successors)",all,0.1,price rise,1.33
+"Clean, own rows in every year 2016–2022 (no successors)",all,0.05,price cut,12.17
+"Clean, own rows in every year 2016–2022 (no successors)",all,0.05,price rise,3.15
+"Clean, zero-hr successors only",pre-RMSPE <= 5x,0.1,price cut,9.69
+"Clean, zero-hr successors only",pre-RMSPE <= 5x,0.1,price rise,2.23
+"Clean, zero-hr successors only",pre-RMSPE <= 5x,0.05,price cut,10.26
+"Clean, zero-hr successors only",pre-RMSPE <= 5x,0.05,price rise,2.81
+"Clean, zero-hr successors only",all,0.1,price cut,10.14
+"Clean, zero-hr successors only",all,0.1,price rise,2.68
+"Clean, zero-hr successors only",all,0.05,price cut,11.49
+"Clean, zero-hr successors only",all,0.05,price rise,4.03
+"Clean, without Juankoski (034.01)",pre-RMSPE <= 5x,0.1,price cut,8.91
+"Clean, without Juankoski (034.01)",pre-RMSPE <= 5x,0.1,price rise,3.05
+"Clean, without Juankoski (034.01)",pre-RMSPE <= 5x,0.05,price cut,9.46
+"Clean, without Juankoski (034.01)",pre-RMSPE <= 5x,0.05,price rise,3.59
+"Clean, without Juankoski (034.01)",all,0.1,price cut,9.33
+"Clean, without Juankoski (034.01)",all,0.1,price rise,3.46
+"Clean, without Juankoski (034.01)",all,0.05,price cut,12.09
+"Clean, without Juankoski (034.01)",all,0.05,price rise,6.23
+"Clean, screen 2016–2022, at least one year covered",pre-RMSPE <= 5x,0.1,price cut,4.66
+"Clean, screen 2016–2022, at least one year covered",pre-RMSPE <= 5x,0.1,price rise,6.66
+"Clean, screen 2016–2022, at least one year covered",pre-RMSPE <= 5x,0.05,price cut,5.4
+"Clean, screen 2016–2022, at least one year covered",pre-RMSPE <= 5x,0.05,price rise,7.4
+"Clean, screen 2016–2022, at least one year covered",all,0.1,price cut,5.53
+"Clean, screen 2016–2022, at least one year covered",all,0.1,price rise,7.53
+"Clean, screen 2016–2022, at least one year covered",all,0.05,price cut,8.78
+"Clean, screen 2016–2022, at least one year covered",all,0.05,price rise,10.78
+"Full, screen 2016–2022, at least one year covered",pre-RMSPE <= 5x,0.1,price cut,6.23
+"Full, screen 2016–2022, at least one year covered",pre-RMSPE <= 5x,0.1,price rise,8.08
+"Full, screen 2016–2022, at least one year covered",pre-RMSPE <= 5x,0.05,price cut,11.59
+"Full, screen 2016–2022, at least one year covered",pre-RMSPE <= 5x,0.05,price rise,13.44
+"Full, screen 2016–2022, at least one year covered",all,0.1,price cut,7.79
+"Full, screen 2016–2022, at least one year covered",all,0.1,price rise,9.65
+"Full, screen 2016–2022, at least one year covered",all,0.05,price cut,12.71
+"Full, screen 2016–2022, at least one year covered",all,0.05,price rise,14.56
+"Clean, screen 2019–2024 (previous main spec)",pre-RMSPE <= 5x,0.1,price cut,4.66
+"Clean, screen 2019–2024 (previous main spec)",pre-RMSPE <= 5x,0.1,price rise,6.66
+"Clean, screen 2019–2024 (previous main spec)",pre-RMSPE <= 5x,0.05,price cut,5.18
+"Clean, screen 2019–2024 (previous main spec)",pre-RMSPE <= 5x,0.05,price rise,7.18
+"Clean, screen 2019–2024 (previous main spec)",all,0.1,price cut,5.53
+"Clean, screen 2019–2024 (previous main spec)",all,0.1,price rise,7.53
+"Clean, screen 2019–2024 (previous main spec)",all,0.05,price cut,8.78
+"Clean, screen 2019–2024 (previous main spec)",all,0.05,price rise,10.78
+"Full, screen 2019–2024 (previous main spec)",pre-RMSPE <= 5x,0.1,price cut,6.23
+"Full, screen 2019–2024 (previous main spec)",pre-RMSPE <= 5x,0.1,price rise,8.08
+"Full, screen 2019–2024 (previous main spec)",pre-RMSPE <= 5x,0.05,price cut,11.59
+"Full, screen 2019–2024 (previous main spec)",pre-RMSPE <= 5x,0.05,price rise,13.44
+"Full, screen 2019–2024 (previous main spec)",all,0.1,price cut,7.79
+"Full, screen 2019–2024 (previous main spec)",all,0.1,price rise,9.65
+"Full, screen 2019–2024 (previous main spec)",all,0.05,price cut,12.71
+"Full, screen 2019–2024 (previous main spec)",all,0.05,price rise,14.56
 "Clean, unscreened kept (pre-2026-12-02)",pre-RMSPE <= 5x,0.1,price cut,6.8
 "Clean, unscreened kept (pre-2026-12-02)",pre-RMSPE <= 5x,0.1,price rise,4.43
 "Clean, unscreened kept (pre-2026-12-02)",pre-RMSPE <= 5x,0.05,price cut,8.05

@@ -1,4 +1,4 @@
-"""Step 25: paper Table 1, descriptive statistics for Mäntsälä and the 73 clean donors.
+"""Step 25: paper Table 1, descriptive statistics for Mäntsälä and the 75 clean donors.
 
 2010-2015 averages per network (pre-treatment), using step 19's measurement rules (same values as the
 balance table): donors without production rows are missing; for donors whose 2010-2015 rows are

@@ -81,7 +81,8 @@ while the company reports production for the merged area as one unit. So the pri
 and the production rows move into a bigger network or a company total. Some small companies send prices
 but never answer the production survey at all.
 
-**Rule.** A donor enters any pool (full or clean) only if its max `hr_share` in 2019–2024 can be checked,
+**Rule (2026-12-02; window superseded 2026-12-11, see below: the screen now covers 2016–2022, year by year).**
+A donor enters any pool (full or clean) only if its max `hr_share` in 2019–2024 can be checked,
 from its own production rows or from the network that reports it after a merger. Donors that cannot be
 checked are dropped from both pools, so the full vs clean comparison differs only by the hr cutoff.
 Result: 127 → **122 screened donors (full pool)**, **73 clean** (hr_share ≤ 10%). Before this rule,
@@ -134,6 +135,82 @@ production values; proxies are used and footnoted in `scm_balance_table.md`:
   purchased-heat share, density) from 085, log supply missing. Caveat: Suomu is a small resort network,
   so the town-level ratios describe it only roughly.
 
+### 2026-12-11: screen window changed to 2016–2022 (written before seeing the new results)
+
+**New rule.** A donor is contaminated if its `hr_share` exceeds the cutoff (10% main, 5% / 15% rows) in
+any year **2016–2022**, the post-treatment window of the price analysis (Jan 2016 – Jan 2022; the
+production data are annual, so 2016–2022 inclusive). The check is done **per year**: for each donor and
+each year 2016–2022, its own production row is used if it exists, otherwise the row of the network that
+reports it in that year (successor mapping, checked year by year against the 2016–2022 production files).
+A donor is screenable if it has an own-or-successor row in at least one of the 7 years; the number of
+years covered is reported and donors covered in fewer than 4 years are flagged. Everything else is fixed:
+11 pre-period lags, equal V, scpi_pkg simplex weights, post-RMSPE statistic with the 5× filter, 10% main
+cutoff, 5% / 15% cutoff rows.
+
+**Reason.** The old window (2019–2024) was inherited from step 11 (2026-10-23), when only the later
+production years existed as clean Excel files; it was never derived from the design. The question the
+screen answers is whether a donor took in recovered heat while it was serving as a counterfactual, i.e.
+during the post-treatment window Jan 2016 – Jan 2022. Years after 2022 lie outside the outcome window and
+years 2016–2018 inside it were not checked. The old screen (2019–2024) is kept as a robustness row
+("screen 2019–2024 (previous main spec)") in steps 16 and 18.
+
+This entry was written before the pipeline was rerun under the new rule; results and the old-vs-new
+comparison are in `docs/SCREEN_2016_2022.md`.
+
+### 2026-12-11: successor mappings checked year by year, 2016–2022
+
+Every donor without its own production row in all 7 years was checked against the 2016–2022 production
+files (names, and company totals against the sum of their listed networks). A successor row is used only
+in years with no own row and inside the mapping's year range (`SUCCESSORS` in `src/donor_screen.py`).
+
+| Donor | Own rows 2016–2022 | Successor (years) | Evidence |
+|---|---|---|---|
+| 034.01 Juankoski | 2016 | 034.12 Savon Voima, Kuopio (2017–) | Merged into Kuopio 2017; Kuopio supply 38 → 57 GWh |
+| 152.13 Hammaslahti | 2016–2019 (Vapo / Nevel) | 152.24 Nevel, Joensuu (Hammaslahti, Reijola) (2020–) | **New mapping.** Named in the 152.24 row |
+| 152.14 Reijola | none | 152.24 (2020–) | 2016–2019: not named; Vapo's company total equals the sum of its listed networks, Reijola not among them → **covered 3 years, flagged** |
+| 141.02 Muhos, 141.03 Tyrnävä, 141.04 Liminka, 141.05 Kempele | 2020–2022 | 141 Oulun Seudun Sähkö company total (2016–2019) | **New mappings.** Own rows start 2020; the 2020 company total (150.3 GWh) equals the sum of the five networks (incl. Lumijoki), so 2016–2019 totals contain them. Approximation (hr 0–0.4%) |
+| 141.01 Lumijoki | 2016–2022 | – | 2016–2019 "own" rows are the company total (company-row convention of the panel), own network rows from 2020 |
+| 147.07 Pertunmaa | 2020–2022 | none | Suur-Savon Sähkö's 2016–2019 company total equals the sum of its listed networks, Pertunmaa not among them → **covered 3 years, flagged** |
+| 062 Lapua | 2016–2018 | none | Stops reporting after 2018. **Now screenable** (was unscreenable under 2019–2024); 3 years, flagged; max 10.4% (2017) → fails 10%, passes 15% |
+| 161.12 Tervakoski | none | 161.08 Janakkala (all years) | Unchanged |
+| 038.02, 085.03, 071.02, 019.03, 161.14, 033.02, 070.02 | none | as before (all years) | Unchanged; successors have rows in all 7 years |
+| 121 Liperi, 120 Savitaipale, 161.05 Laukaa, 161.13 Uurainen | none | none | Not named in any 2016–2022 file → unscreenable, dropped |
+
+Caveat noticed while checking (not acted on; same under both windows): Janakkala (161.08, successor of
+Tervakoski 161.12) buys 45–67% of its supply, and the Tervakoski paper mill (Tervakoski Oy, 682) reports
+65–88% heat recovery from 2017. If the purchased heat is the mill's recovered heat, `hr_share` (own
+production only) does not see it. Purchased recovered heat is not screened anywhere in the pipeline.
+
+### 2026-12-11 (later): full coverage required (decision by Jakub, written before rerunning)
+
+**New rule.** A donor enters any pool (full or clean) only if its `hr_share` can be checked in **every
+year 2016–2022**, from its own rows or from a successor network or company total (same year-by-year
+sources as above). Clean = `hr_share` ≤ 10% in all 7 years.
+
+**Reason.** One simple rule with no partially checked donors. The three partially covered donors (062
+Lapua 2016–2018, 147.07 Pertunmaa 2020–2022, 152.14 Reijola 2020–2022) get zero weight in both main
+fits, so the synthetic is unchanged.
+
+**This rule was picked after seeing the results.** It was chosen after the "full 2016–2022 coverage
+only" robustness row (`docs/SCREEN_COVERAGE.md`) had shown the same weights and ATT as the
+"at least one year" rule (clean 75: −1.00, p 0.69; full 120: −0.93, p 0.76). It is not a
+pre-specified choice. The "at least one year" rule (77 / 123) and the previous 2019–2024 screen
+(73 / 122) stay as robustness rows in steps 16 and 18.
+
+Expected: 75 clean / 120 full; 14 successor-screened donors; 7 unscreenable (120 Savitaipale, 121
+Liperi, 161.05 Laukaa, 161.13 Uurainen with no data; 062, 147.07, 152.14 partially covered). The "own
+production data only" robustness row is redefined as "own rows in every year 2016–2022, no successor
+rows".
+
+**After the rerun (added later; the note above is unchanged).** Pools 75 / 120, 14 successor-screened
+donors, 7 unscreenable, as expected; 14/14 checks pass. The main fits are unchanged (−1.00, p 0.69 / 0.71;
+−0.93, p 0.76 / 0.79). "The synthetic is unchanged" holds for the main fits only. **Reijola (152.14) carried
+large weights in leave-one-out and pool-variant fits under the old rule** (66% when Kristiinankaupunki is
+dropped, 38% in the clean Juankoski drop), so those rows move. Clean without Juankoski: +2.44 → +2.93, p
+0.42. Full without Juankoski: +8.08 → +8.34, p 0.11. Zero-hr successors: +2.43 → +3.73. Energy-fee clean:
++2.95 → +1.93. Tervakoski (161.12) has weight 0 in the main fits and in every leave-one-out fit. Details:
+`docs/SCREEN_2016_2022.md`.
+
 ## Juankoski sensitivity (2026-12-02, step 18 leave-one-out)
 
 Juankoski (034.01) is the heaviest donor of the main spec (w 0.369 clean, 0.358 full). Dropping it:
@@ -151,6 +228,10 @@ them is not an untreated counterfactual; the clean pool removes them, and there 
 p 0.55. (Imatra also drove the old 10%→15% cutoff jump under the earlier pysyncon fits; under scpi_pkg
 that jump came from Kauhajoki, step 17.) Leave-one-out ATTs range from −0.88 to +3.26 (clean) and −1.00 to
 +8.08 (full); no leave-one-out run gives a significant price cut.
+
+**Update 2026-12-11 (full-coverage screen, 75 / 120):** clean drop +2.93, p 0.42 (pre-RMSPE 0.85; Laihia
+178 takes 0.30); full drop +8.34, p 0.11 / 0.12 (pre-RMSPE 0.58), with 42.5% of the weight on Imatra (0.314)
+and Mynämäki (0.111). Leave-one-out ranges: −1.10 to +3.64 (clean) and −1.05 to +8.34 (full).
 
 Juankoski's own screen: its own rows to 2016 (max 6.2%) and the merged Kuopio network 034.12 from 2017
 (max 7.6%); see "Donor screening" above. Decision: reported in the robustness section as the biggest
