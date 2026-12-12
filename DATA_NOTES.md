@@ -373,3 +373,67 @@ At f = 0 the log is undefined, so the average has no lower bound. A floor: if bo
 of the smallest pool donor (Lumijoki, 3.9 GWh), the average would be 3.976. Over 1–100% it moves from
 3.95 to 4.09, against 4.05 now. The synthetic value (2.32) and the coverage (100%) cannot change because
 both networks have weight 0.
+
+## Electricity price in the back-of-the-envelope estimate (2026-12-12)
+
+**Source.** Eurostat, "Electricity prices for non-household consumers – bi-annual data (from 2007
+onwards)", dataset `nrg_pc_205`. Finland, consumption band ID (2,000–19,999 MWh/yr), excluding VAT and
+other recoverable taxes and levies, EUR/kWh. Values supplied by Jakub (not downloaded by the pipeline):
+
+| | S1 | S2 |
+|---|---:|---:|
+| 2016 | 0.0650 | 0.0667 |
+| 2017 | 0.0638 | 0.0651 |
+| 2018 | 0.0650 | 0.0679 |
+| 2019 | 0.0674 | 0.0676 |
+| 2020 | 0.0651 | 0.0721 |
+| 2021 | 0.0637 | 0.0782 |
+
+2016 average 65.9 €/MWh (65.85); 2016–2021 average 67.3 €/MWh; range 63.7–78.2.
+
+**Decision (Jakub).** The observed price replaces the assumed €60/MWh scenario in `docs/ESTIMATION.md`:
+65.9 for the 2016 column, 67.3 for the 2016–2021 average-share column. €90/MWh stays as a high-cost
+scenario and the "heat free" ceiling stays. Band ID is a general industrial band, not Mäntsälä's heat-pump
+contract; excluding VAT is right for a VAT-registered utility. The table is calculated by hand (no
+pipeline step); cost gaps are no longer rounded before multiplying, which moves the €90 row's
+average-share value from 9.6 to 9.5.
+
+**Result** (€/MWh of Type III price, full pass-through): €90 row 5.7 (2016) / 9.5 (2016–2021 average);
+observed price 8.2 / 13.5 (was 8.8 / 14.6 at €60); ceiling 15.2 / 25.3. The 2016 range is now 5.7–8.2,
+still above the MDE (4.7 at p ≤ 0.10, 5.4 at p ≤ 0.05).
+
+## Robustness rerun, leave-one-out p-values and checks for 5.4 / 6.2 (2026-12-12)
+
+Steps 16 and 18 rerun on the main spec (75 clean / 120 full): every existing output byte-identical.
+Step 18's leave-one-out now runs placebos for every drop (before: only the drops giving the min and max
+ATT), so `scm_robustness_clean_loo.csv` gains `p_value`, `p_value_all` and `n_placebos_5x`. The summary
+rows are unchanged.
+
+| Leave-one-out drop | Clean: weight / pre-RMSPE / ATT / p | Full: weight / pre-RMSPE / ATT / p |
+|---|---|---|
+| Juankoski 034.01 | 0.369 / 0.85 / +2.93 / 0.42 | 0.358 / 0.58 / +8.34 / 0.11 |
+| Lumijoki 141.01 | 0.217 / 0.83 / +0.69 / 0.74 | 0.228 / 0.64 / +7.56 / 0.12 |
+| Kristiinankaupunki 019.02 | 0.214 / 3.15 / +3.64 / 0.31 | 0.209 / 2.59 / +5.47 / 0.15 |
+| Ulvila 134 | 0.073 / 0.51 / −1.10 / 0.67 | 0.063 / 0.50 / −1.05 / 0.69 |
+| Suomu 085.03 | 0.066 / 0.52 / −0.93 / 0.70 | 0.068 / 0.52 / −0.75 / 0.77 |
+| Inari 162.01 | 0.062 / 0.51 / −0.86 / 0.72 | 0.064 / 0.51 / −0.86 / 0.80 |
+| Forssa 152.05 | – | 0.011 / 0.49 / −1.00 / 0.79 |
+
+**Full pool without Juankoski** (119 donors, pre-RMSPE 0.58, ATT +8.34). Donors with weight > 0.01, with
+maximum hr_share 2016–2022: Imatra 011 0.314 (14.4%), Kristiinankaupunki 019.02 0.182 (0%), Inari
+162.01 0.181 (0%), Lumijoki 141.01 0.136 (0.4%), Mynämäki 152.11 0.111 (12.7%), Suomu 085.03 0.073
+(7.6%). Weight on donors above 10%: 0.425 (Imatra and Mynämäki).
+
+**Tervakoski (161.12)** weight in the main fits: 6.4e-11 (clean), 6.4e-12 (full), i.e. zero.
+
+**Price check for 6.2.** Mäntsälä's Type III total price: 103.16 (Jul 2015) → 96.85 (Jul 2017), −6.31
+€/MWh. Synthetic (clean): 102.70 (Jul 2015) → 96.03 (Jan 2018), −6.67.
+
+**Gas share for 5.4.** The synthetic's 2010–2015 average gas share is 0% in both pools (every donor with
+positive weight has zero gas in every year 2010–2024, under any measurement rule); Mäntsälä's is 90.0%.
+
+**Full pool without Lumijoki** (119 donors, pre-RMSPE 0.64, ATT +7.56). Donors with weight > 0.01, with
+maximum hr_share 2016–2022: Mynämäki 152.11 0.275 (12.7%), Kristiinankaupunki 019.02 0.227 (0%), Imatra
+011 0.194 (14.4%), Ulvila 134 0.147 (0%), Hammaslahti 152.13 0.073 (0%), Inari 162.01 0.066 (0%),
+Juankoski 034.01 0.019 (7.5%). Weight on donors above 10%: 0.469 (Mynämäki and Imatra), as in the
+fit without Juankoski (0.425).

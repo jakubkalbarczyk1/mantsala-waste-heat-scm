@@ -18,9 +18,8 @@ Checks
                      treatment); predictors = the 7 prices before 2014 (as step 09).
   Treatment 2017     Treatment Jan 2017, predictors = the 13 prices before 2017 (as step 09).
   Leave-one-out      Drop each donor with weight > 1e-6 in the main fit, one at a time (all of them).
-                     ATT and pre-RMSPE for every drop (scm_robustness_clean_loo.csv); full placebos
-                     only for the drops giving the min and max ATT (placebos for every drop would
-                     take about an hour more).
+                     ATT, pre-RMSPE and placebo p for every drop (scm_robustness_clean_loo.csv). Until
+                     2026-12-12 placebos ran only for the drops giving the min and max ATT.
   Type I / Type II   Balanced Type I / II price panels (as step 10), same screen on their donors.
   Long series        series_long, Jan 2002 - Jan 2022, all 28 pre-period prices (as step 10).
   Size-restricted    Donors with 20-100 GWh supply in 2019 (as step 10).
@@ -129,15 +128,17 @@ def main():
             drops = w[w > 1e-6].index.tolist()
             loo = []
             for d in drops:
-                rl, wl = run(S, [x for x in pool if x != d], treat, post_end, placebos=False)
+                # placebos for every drop (2026-12-12; before, only for the min / max drops)
+                rl, wl = run(S, [x for x in pool if x != d], treat, post_end)
                 loo.append(dict(pool=pool_name, dropped=d, weight=w[d], att=rl["att"], pre_rmspe=rl["pre_rmspe"],
-                                ratio=rl["ratio"], tervakoski_weight=float(wl.get(TERVAKOSKI, 0.0))))
+                                ratio=rl["ratio"], p_value=rl["p_value"], p_value_all=rl["p_value_all"],
+                                n_placebos_5x=rl["n_placebos_5x"],
+                                tervakoski_weight=float(wl.get(TERVAKOSKI, 0.0))))
             L = pd.DataFrame(loo)
             L.insert(len(L.columns) - 1, "att_change", L.att - r["att"])   # keep tervakoski_weight last
             lo, hi = L.loc[L.att.idxmin()], L.loc[L.att.idxmax()]
             most = L.loc[L.att_change.abs().idxmax()]
-            p_lo, _ = run(S, [x for x in pool if x != lo.dropped], treat, post_end)
-            p_hi, _ = run(S, [x for x in pool if x != hi.dropped], treat, post_end)
+            p_lo, p_hi = lo, hi                                              # placebos already run per drop
             loo_rows.append(L)
             rows.append(dict(check="Leave-one-out", pool=pool_name, n_donors=len(pool) - 1, n_drops=len(drops),
                              n_pre_periods=r["n_pre_periods"], pre_rmspe=float(L.pre_rmspe.median()),

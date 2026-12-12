@@ -40,7 +40,7 @@ SHA-256 checksum. [`DATA_NOTES.md`](DATA_NOTES.md) documents how the files are p
   and take most of the time.
 - Disk: under 50 MB including the data.
 
-The results are deterministic. A run from the raw files in a fresh environment (2026-12-10) reproduced every file in `outputs/` byte for byte. After the donor-screen update of 2026-12-11 (heat recovery checked in every year 2016–2022; see `DATA_NOTES.md`, "Donor screening"), a second run from the raw files (8 min 37 s, same package versions) again reproduced every file in `outputs/` byte for byte. After the prediction intervals (former step 20) were dropped on 2026-12-12, a third run from the raw files (6 min 1 s) did the same.
+The results are deterministic. A run from the raw files in a fresh environment (2026-12-10) reproduced every file in `outputs/` byte for byte. After the donor-screen update of 2026-12-11 (heat recovery checked in every year 2016–2022; see `DATA_NOTES.md`, "Donor screening"), a second run from the raw files (8 min 37 s, same package versions) again reproduced every file in `outputs/` byte for byte. After the prediction intervals (former step 20) were dropped on 2026-12-12, a third run from the raw files (6 min 1 s) did the same. The latest run (2026-12-12, after the balance-table proxy rule, the figure changes and the per-drop leave-one-out p-values) again reproduced every result byte for byte; the only file that can differ between runs is the `fit_seconds` timing column of `scm_covariates_summary.csv`.
 
 ## Instructions
 
@@ -78,10 +78,10 @@ Numbering follows the submitted paper.
 | Paper | File | Made by |
 |---|---|---|
 | Figure 1 | `outputs/figures/mantsala_context.png` | `src/24_fig_mantsala_context.py` |
-| Figure 2 | `outputs/figures/scm_clean_all11.png` | `src/14_fig_clean_all11.py` |
-| Figure 3 | `outputs/figures/scm_clean_hr10_gaps.png` | `src/21_fig_clean_placebos.py` |
-| Figure 4 | `outputs/figures/scm_clean_hr10_placebo.png` | `src/21_fig_clean_placebos.py` |
-| Figure 5 | `outputs/figures/scm_clean_hr10_ratios.png` | `src/21_fig_clean_placebos.py` |
+| Figure 2 | `outputs/figures/scm_clean_paths.png` | `src/14_fig_clean_all11.py` |
+| Figure 3 | `outputs/figures/scm_clean_gaps.png` | `src/14_fig_clean_all11.py` |
+| Figure 4 | `outputs/figures/scm_clean_hr10_ratios.png` | `src/21_fig_clean_placebos.py` |
+| (not in paper) | `outputs/figures/scm_clean_all11.png` (Figures 2–3 as two panels), `scm_clean_hr10_gaps.png`, `scm_clean_hr10_placebo.png` | `src/14_fig_clean_all11.py`, `src/21_fig_clean_placebos.py` |
 | Table 1 | `outputs/results/descriptives_table.md` | `src/25_descriptives_table.py` |
 | Table 2 | `outputs/results/scm_balance_table.md` | `src/15_scm_balance_table.py` |
 | Table 3 | `outputs/results/scm_balance_weights.csv` | `src/15_scm_balance_table.py` |
@@ -89,6 +89,7 @@ Numbering follows the submitted paper.
 | Appendix | `outputs/results/donor_screen.md` | `src/donor_screen.py` |
 | Appendix | `outputs/results/scm_balance_proxies.csv` (balance-table proxy rule) | `src/15_scm_balance_table.py` |
 | Appendix | `outputs/results/scm_pool_mde.csv` | `src/16_scm_pool_cutoffs_mde.py` |
+| Appendix | `outputs/results/scm_robustness_clean_loo.csv` (leave-one-out, every drop with placebo p) | `src/18_scm_robustness_clean.py` |
 | Appendix | `outputs/results/replication_check.md` | `src/23_replication_check.py` |
 | Appendix | `outputs/results/scm_energy_fee.md` | `src/22_scm_energy_fee.py` |
 

@@ -1,5 +1,6 @@
 """Step 14: main figure: clean-donor SCM (75 screened donors, src/donor_screen.py), all 11 pre-period prices.
-Output: outputs/figures/scm_clean_all11.png
+Output: outputs/figures/scm_clean_all11.png (two panels),
+        scm_clean_paths.png and scm_clean_gaps.png (the panels as separate paper figures, 16 cm wide)
 """
 import sys, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
 sys.argv=['x']; sys.path.insert(0,str(__import__('pathlib').Path(__file__).parent))
@@ -38,4 +39,32 @@ for ax in (a,b):
 # no footer (2026-12-12): the paper's caption carries the spec and p-values
 fig.tight_layout()
 fig.savefig(str(__import__('config').FIGURES)+'/scm_clean_all11.png',dpi=170)
+
+# Paper figures (2026-12-12): the two panels as separate images sized for a ~16 cm text width,
+# no title, no footer (captions carry them). scm_clean_all11.png above is kept unchanged.
+W_IN, H_IN, FS = 16 / 2.54, 3.4, 9
+FIG = str(__import__('config').FIGURES)
+with plt.rc_context({'font.size': FS, 'axes.labelsize': FS, 'xtick.labelsize': FS - 0.5,
+                     'ytick.labelsize': FS - 0.5, 'legend.fontsize': FS - 0.5}):
+    f1, ax = plt.subplots(figsize=(W_IN, H_IN))
+    ax.plot(x, S[TREATED], color='#111', lw=1.8, label='Mäntsälä')
+    ax.plot(x, syn, color='#d62728', lw=1.6, ls='--', label=f'Synthetic Mäntsälä (pre-RMSPE {r["pre"]:.2f})')
+    ax.axvline(2016, color='#666', ls=':', lw=1)
+    ax.text(2016.1, 88.5, 'waste heat\nintegration', fontsize=FS - 1, color='#555', va='bottom')
+    ax.set_ylabel('Type III price (€/MWh incl. VAT)'); ax.grid(alpha=.25)
+    ax.legend(frameon=False, loc='lower right')
+    ax.spines[['top', 'right']].set_visible(False); ax.set_xlim(x.min(), x.max())
+    f1.tight_layout(); f1.savefig(FIG + '/scm_clean_paths.png', dpi=300); plt.close(f1)
+
+    f2, ax = plt.subplots(figsize=(W_IN, H_IN))
+    for g in pl: ax.plot(x, g, color='#bbb', lw=.6, alpha=.8)
+    ax.plot(x, r['gaps'], color='#d62728', lw=1.8, label=f'Mäntsälä (ATT {r["att"]:+.2f} €/MWh)'.replace('-', '−'))
+    ax.plot([], [], color='#bbb', lw=1, label=f"{len(pl)} placebos (pre-RMSPE ≤ 5× Mäntsälä's)")
+    ax.axhline(0, color='#333', lw=.8); ax.axvline(2016, color='#666', ls=':', lw=1)
+    ax.text(2016.1, -lim * 0.98, 'waste heat\nintegration', fontsize=FS - 1, color='#555', va='bottom')
+    ax.set_ylabel('Gap, actual − synthetic (€/MWh)'); ax.grid(alpha=.25)
+    ax.legend(frameon=True, framealpha=0.9, facecolor='white', edgecolor='none', loc='upper left')
+    ax.set_ylim(-lim * 1.05, lim * 1.05)
+    ax.spines[['top', 'right']].set_visible(False); ax.set_xlim(x.min(), x.max())
+    f2.tight_layout(); f2.savefig(FIG + '/scm_clean_gaps.png', dpi=300); plt.close(f2)
 print('ok',r['pre'],r['att'],len(pl),p_all,p_5x)
