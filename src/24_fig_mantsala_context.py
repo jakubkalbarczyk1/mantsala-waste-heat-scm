@@ -1,4 +1,5 @@
-"""Step 24: paper Figure 1, the treatment in Mäntsälä.
+"""Step 24: two-panel figure of the treatment in Mäntsälä (kept as an output; the paper uses step 26's
+split versions, mantsala_heat_sources.png and mantsala_price.png).
 
 Top: heat-recovery share and natural-gas share of Mäntsälä's fuel input, 2010-2024 (annual statistics).
 Bottom: Mäntsälä's Type III energy fee and total price, Jul 2010 - Jul 2024 (semiannual), with the fee

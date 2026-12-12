@@ -40,7 +40,7 @@ SHA-256 checksum. [`DATA_NOTES.md`](DATA_NOTES.md) documents how the files are p
   and take most of the time.
 - Disk: under 50 MB including the data.
 
-The results are deterministic. A run from the raw files in a fresh environment (2026-12-10) reproduced every file in `outputs/` byte for byte. After the donor-screen update of 2026-12-11 (heat recovery checked in every year 2016–2022; see `DATA_NOTES.md`, "Donor screening"), a second run from the raw files (8 min 37 s, same package versions) again reproduced every file in `outputs/` byte for byte. After the prediction intervals (former step 20) were dropped on 2026-12-12, a third run from the raw files (6 min 1 s) did the same. The latest run (2026-12-12, after the balance-table proxy rule, the figure changes and the per-drop leave-one-out p-values) again reproduced every result byte for byte; the only file that can differ between runs is the `fit_seconds` timing column of `scm_covariates_summary.csv`.
+The results are deterministic. A run from the raw files in a fresh environment (2026-12-10) reproduced every file in `outputs/` byte for byte. After the donor-screen update of 2026-12-11 (heat recovery checked in every year 2016–2022; see `DATA_NOTES.md`, "Donor screening"), a second run from the raw files (8 min 37 s, same package versions) again reproduced every file in `outputs/` byte for byte. After the prediction intervals (former step 20) were dropped on 2026-12-12, a third run from the raw files (6 min 1 s) did the same. The latest run (2026-12-12, after the balance-table proxy rule, the figure changes and the per-drop leave-one-out p-values) again reproduced every result byte for byte; the only file that can differ between runs is the `fit_seconds` timing column of `scm_covariates_summary.csv`. After the Mäntsälä context figure was split into Figures 1–2 (step 26), a run from the raw files (7 min 47 s) again reproduced every file byte for byte.
 
 ## Instructions
 
@@ -69,7 +69,7 @@ a single step from inside `src/` once the steps before it have run (for example
 | 14–21 | Final specification: figures, balance table, donor-pool cut-offs and minimum detectable effect, robustness, covariate screen, placebo figures (there is no step 20) | `outputs/` |
 | 22 | Energy-fee-only outcome | `outputs/results/scm_energy_fee.*` |
 | 23 | Replication check: `scpi_pkg` against an independent `scipy` solver | `outputs/results/replication_check.*` |
-| 24–25 | Paper Figure 1 (heat sources and price in Mäntsälä) and Table 1 (descriptive statistics) | `outputs/figures/mantsala_context.png`, `outputs/results/descriptives_table.*` |
+| 24–26 | Two-panel Mäntsälä context figure, Table 1 (descriptive statistics), and paper Figures 1–2 (heat sources and price in Mäntsälä) | `outputs/figures/mantsala_context.png`, `outputs/results/descriptives_table.*`, `outputs/figures/mantsala_heat_sources.png`, `outputs/figures/mantsala_price.png` |
 
 ## List of figures and tables
 
@@ -77,11 +77,12 @@ Numbering follows the submitted paper.
 
 | Paper | File | Made by |
 |---|---|---|
-| Figure 1 | `outputs/figures/mantsala_context.png` | `src/24_fig_mantsala_context.py` |
-| Figure 2 | `outputs/figures/scm_clean_paths.png` | `src/14_fig_clean_all11.py` |
-| Figure 3 | `outputs/figures/scm_clean_gaps.png` | `src/14_fig_clean_all11.py` |
-| Figure 4 | `outputs/figures/scm_clean_hr10_ratios.png` | `src/21_fig_clean_placebos.py` |
-| (not in paper) | `outputs/figures/scm_clean_all11.png` (Figures 2–3 as two panels), `scm_clean_hr10_gaps.png`, `scm_clean_hr10_placebo.png` | `src/14_fig_clean_all11.py`, `src/21_fig_clean_placebos.py` |
+| Figure 1 | `outputs/figures/mantsala_heat_sources.png` | `src/26_fig_mantsala_split.py` |
+| Figure 2 | `outputs/figures/mantsala_price.png` | `src/26_fig_mantsala_split.py` |
+| Figure 3 | `outputs/figures/scm_clean_paths.png` | `src/14_fig_clean_all11.py` |
+| Figure 4 | `outputs/figures/scm_clean_gaps.png` | `src/14_fig_clean_all11.py` |
+| Figure 5 | `outputs/figures/scm_clean_hr10_ratios.png` | `src/21_fig_clean_placebos.py` |
+| (not in paper) | `outputs/figures/mantsala_context.png` (Figures 1–2 as two panels), `scm_clean_all11.png` (Figures 3–4 as two panels), `scm_clean_hr10_gaps.png`, `scm_clean_hr10_placebo.png` | `src/24_fig_mantsala_context.py`, `src/14_fig_clean_all11.py`, `src/21_fig_clean_placebos.py` |
 | Table 1 | `outputs/results/descriptives_table.md` | `src/25_descriptives_table.py` |
 | Table 2 | `outputs/results/scm_balance_table.md` | `src/15_scm_balance_table.py` |
 | Table 3 | `outputs/results/scm_balance_weights.csv` | `src/15_scm_balance_table.py` |

@@ -31,8 +31,9 @@ STEPS = [
     ["21_fig_clean_placebos.py"],     # main-spec placebo / test-statistic / gap figures
     ["22_scm_energy_fee.py"],         # energy-fee-only outcome
     ["23_replication_check.py"],      # scpi_pkg vs step 06's scipy solver
-    ["24_fig_mantsala_context.py"],   # paper Figure 1
+    ["24_fig_mantsala_context.py"],   # two-panel Mäntsälä context figure (not in paper)
     ["25_descriptives_table.py"],     # paper Table 1
+    ["26_fig_mantsala_split.py"],     # paper Figs 1-2: heat sources, price
 ]
 src = Path(__file__).parent / "src"
 for s in STEPS:
