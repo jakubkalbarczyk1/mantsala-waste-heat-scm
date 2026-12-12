@@ -29,6 +29,7 @@ Output: outputs/results/donor_screen.csv / .md     (per-donor screen 2016-2022: 
         outputs/results/scm_pool_cutoffs.csv   (one row per pool: donors, pre-RMSPE, ATT, post-RMSPE, p)
         outputs/results/scm_pool_mde.csv       (MDE per pool, sign, alpha, placebo set)
         outputs/results/scm_pool_cutoffs.md    (formatted side-by-side table)
+        outputs/results/scm_pool_cutoffs_weights.csv (donor weights per pool)
 """
 import warnings
 import numpy as np
@@ -149,9 +150,10 @@ def main():
     pools["Clean, unscreened kept (pre-2026-12-02)"] = legacy_clean_pool(ALL_DONORS, 0.10)
     pools["Full, unscreened kept (pre-2026-12-02)"] = ALL_DONORS
 
-    rows, mdes = [], []
+    rows, mdes, wts = [], [], []
     for name, pool in pools.items():
-        gaps = fit(TREATED, pool)
+        gaps, w = fit_panel(S, TREATED, pool, PRE)
+        wts += [dict(pool=name, donor=d, weight=round(float(v), 4)) for d, v in w.sort_values(ascending=False).items() if v > 1e-4]
         pre_r, post_r = rmspe(gaps, PRE), rmspe(gaps, POST)
         pl = placebo_rmspe(pool)
         p, p_all, n_keep = p_value(post_r, pre_r, pl[:, 0], pl[:, 1])
@@ -168,6 +170,7 @@ def main():
     res, M = pd.DataFrame(rows), pd.DataFrame(mdes)
     res.to_csv(RESULTS / "scm_pool_cutoffs.csv", index=False)
     M.to_csv(RESULTS / "scm_pool_mde.csv", index=False)
+    pd.DataFrame(wts).to_csv(RESULTS / "scm_pool_cutoffs_weights.csv", index=False)   # donor weights per pool (> 0.0001)
 
     cut = M[(M.placebos == "pre-RMSPE <= 5x") & (M.direction == "price cut")].pivot(index="pool", columns="alpha", values="mde_eur_mwh")
     md = ["| Donor pool | Donors | Pre-RMSPE | ATT (€/MWh) | Post-RMSPE | p | Placebos kept | p (all placebos) | MDE cut, p≤0.10 | MDE cut, p≤0.05 |",

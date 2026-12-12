@@ -26,5 +26,10 @@ Creative Commons Attribution 4.0 International (CC BY 4.0)
 https://creativecommons.org/licenses/by/4.0/
 
 -------------------------------------------------------------------------------
-Source data are NOT covered by either license. They belong to Finnish Energy
-(Energiateollisuus ry) and are not included; see data/raw/README.md.
+Source data are NOT covered by either license. They belong to their publishers
+and are used under those publishers' own terms:
+  - Finnish Energy (Energiateollisuus ry): district heating price statistics and
+    annual district heating statistics. Not redistributed here (no license that
+    permits it); see data/raw/README.md for download instructions and checksums.
+  - Statistics Finland: energy prices (gas price), quoted in ESTIMATION.md.
+  - Eurostat: electricity prices (nrg_pc_205), quoted in DATA_NOTES.md.

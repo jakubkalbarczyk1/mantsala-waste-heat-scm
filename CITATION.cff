@@ -1,5 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite the paper and this replication package."
+abstract: "Code and results reproducing every figure and table in Kalbarczyk (2026), a synthetic control analysis of data center waste heat and district heating prices in Mäntsälä, Finland."
 title: "Replication package for: Does Recycled Heat Make Heating Cheaper? A Synthetic Control Analysis of Data Center Waste Heat in Mäntsälä, Finland"
 type: software
 authors:
@@ -7,7 +8,7 @@ authors:
     given-names: Jakub
     affiliation: Minerva University
 version: 1.0.0
-date-released: 2026-12-09
+date-released: 2026-12-12
 license: MIT
 keywords:
   - synthetic control
@@ -15,3 +16,14 @@ keywords:
   - waste heat
   - data centers
   - Finland
+preferred-citation:
+  type: report
+  title: "Does Recycled Heat Make Heating Cheaper? A Synthetic Control Analysis of Data Center Waste Heat in Mäntsälä, Finland"
+  authors:
+    - family-names: Kalbarczyk
+      given-names: Jakub
+      affiliation: Minerva University
+  year: 2026
+  institution:
+    name: Minerva University
+  notes: "Capstone paper"

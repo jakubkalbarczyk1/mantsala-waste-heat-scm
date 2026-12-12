@@ -1,6 +1,0 @@
-check,n_donors,n_periods,att_eur_mwh,pre_rmspe,post_rmspe,ratio,p_value,n_placebos,p_value_all
-"Baseline (Type III, short series)",127,24,1.64,0.1832,2.9492,16.1,0.521,93,0.594
-Long series (2002–2022),63,41,3.81,5.1338,5.1843,1.01,0.266,63,0.266
-Type I,129,24,6.43,0.0,6.7953,6795344.68,0.129,30,0.254
-Type II,131,24,2.16,0.5743,3.7591,6.55,0.46,123,0.485
-Size-restricted donors (20–100 GWh),46,24,12.35,11.5919,12.4621,1.08,0.043,46,0.043

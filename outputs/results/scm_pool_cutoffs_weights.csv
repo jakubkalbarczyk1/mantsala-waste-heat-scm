@@ -1,0 +1,86 @@
+pool,donor,weight
+Full pool,034.01,0.3584
+Full pool,141.01,0.2275
+Full pool,019.02,0.2088
+Full pool,085.03,0.0675
+Full pool,162.01,0.0645
+Full pool,134,0.0627
+Full pool,152.05,0.0106
+Exclude hr_share > 5%,152.13,0.2316
+Exclude hr_share > 5%,141.01,0.2164
+Exclude hr_share > 5%,019.02,0.1972
+Exclude hr_share > 5%,012,0.1731
+Exclude hr_share > 5%,038.02,0.1269
+Exclude hr_share > 5%,162.01,0.0344
+Exclude hr_share > 5%,035,0.0203
+Exclude hr_share > 10%,034.01,0.3688
+Exclude hr_share > 10%,141.01,0.2166
+Exclude hr_share > 10%,019.02,0.2138
+Exclude hr_share > 10%,134,0.0726
+Exclude hr_share > 10%,085.03,0.066
+Exclude hr_share > 10%,162.01,0.0621
+Exclude hr_share > 15%,034.01,0.3688
+Exclude hr_share > 15%,141.01,0.2166
+Exclude hr_share > 15%,019.02,0.2138
+Exclude hr_share > 15%,134,0.0726
+Exclude hr_share > 15%,085.03,0.066
+Exclude hr_share > 15%,162.01,0.0621
+"Clean, own rows in every year 2016–2022 (no successors)",141.01,0.3739
+"Clean, own rows in every year 2016–2022 (no successors)",178,0.3239
+"Clean, own rows in every year 2016–2022 (no successors)",019.02,0.1838
+"Clean, own rows in every year 2016–2022 (no successors)",085.01,0.1183
+"Clean, zero-hr successors only",141.01,0.2965
+"Clean, zero-hr successors only",178,0.2618
+"Clean, zero-hr successors only",019.02,0.1776
+"Clean, zero-hr successors only",152.13,0.1599
+"Clean, zero-hr successors only",085.01,0.0971
+"Clean, zero-hr successors only",162.01,0.007
+"Clean, without Juankoski (034.01)",178,0.2983
+"Clean, without Juankoski (034.01)",141.01,0.2971
+"Clean, without Juankoski (034.01)",019.02,0.1848
+"Clean, without Juankoski (034.01)",162.01,0.109
+"Clean, without Juankoski (034.01)",085.03,0.0954
+"Clean, without Juankoski (034.01)",085.01,0.0154
+"Clean, screen 2016–2022, at least one year covered",034.01,0.3688
+"Clean, screen 2016–2022, at least one year covered",141.01,0.2166
+"Clean, screen 2016–2022, at least one year covered",019.02,0.2138
+"Clean, screen 2016–2022, at least one year covered",134,0.0726
+"Clean, screen 2016–2022, at least one year covered",085.03,0.066
+"Clean, screen 2016–2022, at least one year covered",162.01,0.0621
+"Full, screen 2016–2022, at least one year covered",034.01,0.3584
+"Full, screen 2016–2022, at least one year covered",141.01,0.2275
+"Full, screen 2016–2022, at least one year covered",019.02,0.2088
+"Full, screen 2016–2022, at least one year covered",085.03,0.0675
+"Full, screen 2016–2022, at least one year covered",162.01,0.0645
+"Full, screen 2016–2022, at least one year covered",134,0.0627
+"Full, screen 2016–2022, at least one year covered",152.05,0.0106
+"Clean, screen 2019–2024 (previous main spec)",034.01,0.3688
+"Clean, screen 2019–2024 (previous main spec)",141.01,0.2166
+"Clean, screen 2019–2024 (previous main spec)",019.02,0.2138
+"Clean, screen 2019–2024 (previous main spec)",134,0.0726
+"Clean, screen 2019–2024 (previous main spec)",085.03,0.066
+"Clean, screen 2019–2024 (previous main spec)",162.01,0.0621
+"Full, screen 2019–2024 (previous main spec)",034.01,0.3584
+"Full, screen 2019–2024 (previous main spec)",141.01,0.2275
+"Full, screen 2019–2024 (previous main spec)",019.02,0.2088
+"Full, screen 2019–2024 (previous main spec)",085.03,0.0675
+"Full, screen 2019–2024 (previous main spec)",162.01,0.0645
+"Full, screen 2019–2024 (previous main spec)",134,0.0627
+"Full, screen 2019–2024 (previous main spec)",152.05,0.0106
+"Clean, unscreened kept (pre-2026-12-02)",141.01,0.3555
+"Clean, unscreened kept (pre-2026-12-02)",121,0.1711
+"Clean, unscreened kept (pre-2026-12-02)",034.01,0.1424
+"Clean, unscreened kept (pre-2026-12-02)",019.02,0.116
+"Clean, unscreened kept (pre-2026-12-02)",152.13,0.1112
+"Clean, unscreened kept (pre-2026-12-02)",178,0.0418
+"Clean, unscreened kept (pre-2026-12-02)",162.01,0.0383
+"Clean, unscreened kept (pre-2026-12-02)",104,0.0168
+"Clean, unscreened kept (pre-2026-12-02)",147.08,0.0069
+"Full, unscreened kept (pre-2026-12-02)",141.01,0.374
+"Full, unscreened kept (pre-2026-12-02)",121,0.216
+"Full, unscreened kept (pre-2026-12-02)",034.01,0.1176
+"Full, unscreened kept (pre-2026-12-02)",019.02,0.1079
+"Full, unscreened kept (pre-2026-12-02)",152.13,0.1007
+"Full, unscreened kept (pre-2026-12-02)",099,0.0583
+"Full, unscreened kept (pre-2026-12-02)",162.01,0.0184
+"Full, unscreened kept (pre-2026-12-02)",147.08,0.007

@@ -1,47 +1,33 @@
-"""Step 14: main figure: clean-donor SCM (75 screened donors, src/donor_screen.py), all 11 pre-period prices.
-Output: outputs/figures/scm_clean_all11.png (two panels),
-        scm_clean_paths.png and scm_clean_gaps.png (the panels as separate paper figures, 16 cm wide)
+"""Step 14: main fit and paper Figs 3-4: clean-donor SCM (75 screened donors, src/donor_screen.py), all 11
+pre-period prices, equal V, scpi_pkg simplex weights (src/scm_helpers.py fit_lags).
+Output: outputs/figures/scm_clean_paths.png (Fig 3) and scm_clean_gaps.png (Fig 4), 16 cm wide.
+(Until 2026-12-12 this step ran step 12's code, which read step 11's output, and also drew a two-panel
+version, scm_clean_all11.png; both reproduce at tag history-2026-12.)
 """
-import sys, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
-sys.argv=['x']; sys.path.insert(0,str(__import__('pathlib').Path(__file__).parent))
-ns={'__name__':'m'}; exec(compile(open(__import__('pathlib').Path(__file__).with_name('12_scm_covariates.py'),encoding='utf-8').read(),'s12','exec'),ns)
-fit,clean,TREATED,PRE,POST,S=ns['fit'],ns['clean'],ns['TREATED'],ns['PRE'],ns['POST'],ns['S']
-# main-spec pool (2026-12-02): screened clean donors from src/donor_screen.py, not step 12's 81-donor pool
+import numpy as np, warnings; warnings.filterwarnings('ignore')
 import donor_screen as ds
-clean=ds.clean_pool(sorted(c for c in S.columns if c!=TREATED),0.10); assert len(clean)==75
-import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-all11=[('price',[y],'mean') for y in ns['PRE_LAGS']]
-r=fit(TREATED,clean,[],all11,False,V=[1/11]*11)
-syn=S[TREATED]-r['gaps']
-pl=[]; ratios=[]
-for c in clean:
-    q=fit(c,[x for x in clean if x!=c]+[TREATED],[],all11,False,V=[1/11]*11)
-    ratios.append((q['pre'],q['post']))
-    if q['pre']<=5*r['pre']: pl.append(q['gaps'])
-# placebo p-values on post-RMSPE (src/scm_scpi.py): placebos with pre-RMSPE <= 5x Mäntsälä, and all placebos
+import scm_helpers as h
 import scm_scpi as sc
-ratios=np.array(ratios); p_5x,p_all,_=sc.placebo_p(r['post'],r['pre'],ratios[:,0],ratios[:,1])
-x=S.index
-fig,(a,b)=plt.subplots(1,2,figsize=(13,4.8),gridspec_kw=dict(width_ratios=[1.25,1]))
-a.plot(x,S[TREATED],color='#111',lw=2.2,label='Mäntsälä')
-a.plot(x,syn,color='#d62728',lw=2,ls='--',label=f'Synthetic Mäntsälä (pre-RMSPE {r["pre"]:.2f})')
-a.axvline(2016,color='#666',ls=':',lw=1); a.text(2016.1,88.5,'waste heat\nintegration',fontsize=8,color='#555',va='bottom')
-# no titles inside the image (2026-12-12): the paper's caption carries them
-a.set_ylabel('Type III price, €/MWh incl. VAT'); a.grid(alpha=.25); a.legend(fontsize=8.5,frameon=False,loc='lower right')
-for g in pl: b.plot(x,g,color='#bbb',lw=.7,alpha=.8)
-b.plot(x,r['gaps'],color='#d62728',lw=2.2,label=f'Mäntsälä (ATT {r["att"]:+.2f} €/MWh)'.replace('-','−'))
-b.plot([],[],color='#bbb',lw=1,label=f'{len(pl)} placebo donors (pre-RMSPE ≤ 5× Mäntsälä)')
-b.axhline(0,color='#333',lw=.8); b.axvline(2016,color='#666',ls=':',lw=1)
-b.set_ylabel('Gap, actual − synthetic (€/MWh)'); b.grid(alpha=.25); b.legend(fontsize=8.5,frameon=False,loc='upper left')
-lim=max(abs(np.concatenate([g.values for g in pl]+[r['gaps'].values])).max(),5); b.set_ylim(-lim*1.05,lim*1.05)
-for ax in (a,b):
-    ax.spines[['top','right']].set_visible(False); ax.set_xlim(x.min(),x.max())
-# no footer (2026-12-12): the paper's caption carries the spec and p-values
-fig.tight_layout()
-fig.savefig(str(__import__('config').FIGURES)+'/scm_clean_all11.png',dpi=170)
+from config import TREATED, PRE_LAGS
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+
+S, PRE, POST = h.load_short_panel()
+clean = ds.clean_pool(sorted(c for c in S.columns if c != TREATED), 0.10); assert len(clean) == 75
+V = [1 / 11] * 11
+r = h.fit_lags(S, TREATED, clean, PRE_LAGS, PRE, POST, V=V)
+syn = S[TREATED] - r['gaps']
+pl = []; ratios = []
+for c in clean:
+    q = h.fit_lags(S, c, [x for x in clean if x != c] + [TREATED], PRE_LAGS, PRE, POST, V=V)
+    ratios.append((q['pre'], q['post']))
+    if q['pre'] <= 5 * r['pre']: pl.append(q['gaps'])
+# placebo p-values on post-RMSPE (src/scm_scpi.py): placebos with pre-RMSPE <= 5x Mäntsälä, and all placebos
+ratios = np.array(ratios); p_5x, p_all, _ = sc.placebo_p(r['post'], r['pre'], ratios[:, 0], ratios[:, 1])
+x = S.index
+lim = max(abs(np.concatenate([g.values for g in pl] + [r['gaps'].values])).max(), 5)
 
 # Paper figures (2026-12-12): the two panels as separate images sized for a ~16 cm text width,
-# no title, no footer (captions carry them). scm_clean_all11.png above is kept unchanged.
+# no title, no footer (captions carry them).
 W_IN, H_IN, FS = 16 / 2.54, 3.4, 9
 FIG = str(__import__('config').FIGURES)
 with plt.rc_context({'font.size': FS, 'axes.labelsize': FS, 'xtick.labelsize': FS - 0.5,

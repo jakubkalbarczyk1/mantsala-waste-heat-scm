@@ -7,7 +7,8 @@ in-space placebos ranked on post-period RMSPE with the 5x pre-fit filter, MDE as
 screened full and clean pools (src/donor_screen.py) restricted to networks in this panel.
 
 Input:  data/processed/prices_long.csv, production_panel.csv
-Output: outputs/results/scm_energy_fee.csv, outputs/results/scm_energy_fee.md
+Output: outputs/results/scm_energy_fee.csv, outputs/results/scm_energy_fee.md,
+        outputs/results/scm_energy_fee_weights.csv (donor weights per pool)
 """
 import importlib
 import numpy as np
@@ -33,9 +34,10 @@ def main():
     assert pre == PRE_LAGS and post == s16.POST and TREATED in E.columns
     units = sorted(c for c in E.columns if c != TREATED)
     pools = {"Full (screened)": ds.screened(units), "Clean (screened, hr ≤ 10%)": ds.clean_pool(units, 0.10)}
-    rows = []
+    rows, wts = [], []
     for name, pool in pools.items():
         gaps, w = s16.fit_panel(E, TREATED, pool, pre)
+        wts += [dict(pool=name, donor=d, weight=round(float(v), 4)) for d, v in w.sort_values(ascending=False).items() if v > 1e-4]
         pre_r, post_r = s16.rmspe(gaps, pre), s16.rmspe(gaps, post)
         pl = s16.placebo_rmspe(pool, E, pre, post)
         p, p_all, n_keep = s16.p_value(post_r, pre_r, pl[:, 0], pl[:, 1])
@@ -48,6 +50,7 @@ def main():
         print(rows[-1], flush=True)
     R = pd.DataFrame(rows)
     R.to_csv(RESULTS / "scm_energy_fee.csv", index=False)
+    pd.DataFrame(wts).to_csv(RESULTS / "scm_energy_fee_weights.csv", index=False)   # donor weights per pool (> 0.0001)
     mant = E[TREATED]
     md = ["| Donor pool | Donors | Pre-RMSPE | ATT (€/MWh) | p | p (all placebos) | MDE cut, p≤0.10 / 0.05 |",
           "|---|---:|---:|---:|---:|---:|---:|"]

@@ -1,9 +1,0 @@
-variant,transform,n_pre,n_donors,pre_rmspe,avg_post_gap_eur,avg_post_gap_pct,placebo_rank,n_units,p_value,perfect_fit,units_with_perfect_prefit,top_weights
-2010+ levels,levels,11,127,0.183,1.64,1.7,58,128,0.453,False,26,141.01:0.37; 121:0.22; 034.01:0.12; 019.02:0.11
-2010+ demeaned,demeaned,11,127,0.034,0.12,0.1,55,128,0.43,False,41,141.01:0.31; 121:0.23; 099:0.16; 162.01:0.09
-2010+ indexed,indexed,11,127,0.0,-5.43,-5.3,6,128,0.047,True,42,019.02:0.12; 162.01:0.08; 005:0.08; 141.01:0.07
-2010+ log_demeaned,log_demeaned,11,127,0.0,-4.74,-4.6,7,128,0.055,True,41,019.02:0.11; 162.01:0.09; 005:0.08; 141.01:0.07
-2002+ spliced levels,levels,28,63,5.134,3.82,4.1,54,64,0.844,False,0,141.01:0.50; 121:0.41; 103.01:0.05; 141.03:0.04
-2002+ spliced demeaned,demeaned,28,63,4.389,-2.17,-2.2,58,64,0.906,False,0,121:0.42; 112:0.21; 141.01:0.18; 141.03:0.10
-2010+ gas-heavy donors levels,levels,11,13,10.538,23.92,32.7,10,14,0.714,False,0,011:1.00
-2010+ gas-heavy donors demeaned,demeaned,11,13,1.582,-2.15,-2.2,12,14,0.857,False,0,035:0.70; 112:0.30

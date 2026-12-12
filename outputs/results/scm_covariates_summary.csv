@@ -1,5 +1,0 @@
-spec,n_donors,att_eur_mwh,pre_rmspe,post_rmspe,ratio,fit_seconds
-"S0 outcome-only, 81 donors",81,1.19,0.2191,2.5677,11.72,0.0
-"S1 outcome-only, complete-covariate donors",65,-0.98,0.8219,1.9984,2.43,0.0
-"S2 covariates + 11 lags, equal V",65,4.67,4.4068,5.7371,1.3,0.0
-"S4 covariates + pre-mean + 3 lags, equal V",65,4.68,4.4089,5.7423,1.3,0.0

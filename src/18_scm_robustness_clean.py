@@ -34,9 +34,11 @@ Input:  data/processed/series_short.csv, series_long.csv, prices_long.csv, produ
 Output: outputs/results/scm_robustness_clean.csv      (one row per check x pool)
         outputs/results/scm_robustness_clean_loo.csv  (every leave-one-out drop)
         outputs/results/scm_robustness_clean.md       (formatted table)
+        outputs/results/scm_robustness_clean_weights.csv (donor weights for every fit, incl. each leave-one-out drop)
 """
 import importlib
 import donor_screen as ds
+import covariates
 import warnings
 import numpy as np
 import pandas as pd
@@ -109,18 +111,23 @@ def main():
     checks.append(("Long series 2002–2022", S_long, ds.screened(sorted(c for c in S_long.columns if c != TREATED)),
                    TREATMENT_PERIOD, POST_END))
     checks.append(("Size-restricted (20–100 GWh)", S_short, [d for d in donors if d in size_nids], TREATMENT_PERIOD, POST_END))
-    gas_share = importlib.import_module("19_covariate_screen").cov["sh_gas"]
+    gas_share = covariates.cov["sh_gas"]
     gas = [d for d in donors if gas_share.get(d, 0) > 0.5]
     S_dm = S_short - S_short.loc[PRE_LAGS].mean()
     checks.append(("Demeaned, gas-majority donors", S_dm, gas, TREATMENT_PERIOD, POST_END))
 
-    rows, loo_rows = [], []
+    rows, loo_rows, wts = [], [], []
+
+    def keep_w(check, pool_name, w, dropped=""):
+        wts.extend(dict(check=check, pool=pool_name, dropped=dropped, donor=d, weight=round(float(v), 4))
+                   for d, v in w.sort_values(ascending=False).items() if v > 1e-4)
     for name, S, full, treat, post_end in checks:
         clean = clean_pool(full, 0.10, **KW.get(name, {}))
         for pool_name, pool in [("Full", full), ("Clean (hr ≤ 10%)", clean)]:
             r, w = run(S, pool, treat, post_end)
             r.update(check=name, pool=pool_name, note="too few donors" if len(pool) < MIN_DONORS else "")
             rows.append(r)
+            keep_w(name, pool_name, w)
             print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items()}, flush=True)
             if name != "Main spec":
                 continue
@@ -130,6 +137,7 @@ def main():
             for d in drops:
                 # placebos for every drop (2026-12-12; before, only for the min / max drops)
                 rl, wl = run(S, [x for x in pool if x != d], treat, post_end)
+                keep_w("Leave-one-out", pool_name, wl, dropped=d)
                 loo.append(dict(pool=pool_name, dropped=d, weight=w[d], att=rl["att"], pre_rmspe=rl["pre_rmspe"],
                                 ratio=rl["ratio"], p_value=rl["p_value"], p_value_all=rl["p_value_all"],
                                 n_placebos_5x=rl["n_placebos_5x"],
@@ -172,6 +180,7 @@ def main():
     R = R[cols]
     R.round(4).to_csv(RESULTS / "scm_robustness_clean.csv", index=False)
     pd.concat(loo_rows).round(4).to_csv(RESULTS / "scm_robustness_clean_loo.csv", index=False)
+    pd.DataFrame(wts).to_csv(RESULTS / "scm_robustness_clean_weights.csv", index=False)   # donor weights per fit (> 0.0001)
 
     md = ["| Check | Pool | Donors | Pre-RMSPE | ATT (€/MWh) | p | p (all placebos) |", "|---|---|---:|---:|---:|---:|---:|"]
     for t in R.itertuples():

@@ -1,0 +1,357 @@
+check,pool,dropped,donor,weight
+Main spec,Full,,034.01,0.3584
+Main spec,Full,,141.01,0.2275
+Main spec,Full,,019.02,0.2088
+Main spec,Full,,085.03,0.0675
+Main spec,Full,,162.01,0.0645
+Main spec,Full,,134,0.0627
+Main spec,Full,,152.05,0.0106
+Leave-one-out,Full,019.02,152.11,0.4966
+Leave-one-out,Full,019.02,141.01,0.3846
+Leave-one-out,Full,019.02,152.04,0.1187
+Leave-one-out,Full,034.01,011,0.3141
+Leave-one-out,Full,034.01,019.02,0.1817
+Leave-one-out,Full,034.01,162.01,0.1812
+Leave-one-out,Full,034.01,141.01,0.1358
+Leave-one-out,Full,034.01,152.11,0.1106
+Leave-one-out,Full,034.01,085.03,0.0728
+Leave-one-out,Full,034.01,134,0.0037
+Leave-one-out,Full,085.03,034.01,0.3818
+Leave-one-out,Full,085.03,019.02,0.214
+Leave-one-out,Full,085.03,141.01,0.1712
+Leave-one-out,Full,085.03,152.13,0.122
+Leave-one-out,Full,085.03,134,0.0955
+Leave-one-out,Full,085.03,152.11,0.0155
+Leave-one-out,Full,134,034.01,0.3303
+Leave-one-out,Full,134,141.01,0.2819
+Leave-one-out,Full,134,019.02,0.1801
+Leave-one-out,Full,134,162.01,0.097
+Leave-one-out,Full,134,085.03,0.0768
+Leave-one-out,Full,134,152.05,0.0338
+Leave-one-out,Full,141.01,152.11,0.2747
+Leave-one-out,Full,141.01,019.02,0.2265
+Leave-one-out,Full,141.01,011,0.1943
+Leave-one-out,Full,141.01,134,0.1466
+Leave-one-out,Full,141.01,152.13,0.073
+Leave-one-out,Full,141.01,162.01,0.0663
+Leave-one-out,Full,141.01,034.01,0.0186
+Leave-one-out,Full,152.05,034.01,0.3688
+Leave-one-out,Full,152.05,141.01,0.2166
+Leave-one-out,Full,152.05,019.02,0.2138
+Leave-one-out,Full,152.05,134,0.0726
+Leave-one-out,Full,152.05,085.03,0.066
+Leave-one-out,Full,152.05,162.01,0.0621
+Leave-one-out,Full,162.01,034.01,0.394
+Leave-one-out,Full,162.01,019.02,0.2276
+Leave-one-out,Full,162.01,141.01,0.1721
+Leave-one-out,Full,162.01,134,0.1159
+Leave-one-out,Full,162.01,152.13,0.0632
+Leave-one-out,Full,162.01,085.03,0.0272
+Main spec,Clean (hr ≤ 10%),,034.01,0.3688
+Main spec,Clean (hr ≤ 10%),,141.01,0.2166
+Main spec,Clean (hr ≤ 10%),,019.02,0.2138
+Main spec,Clean (hr ≤ 10%),,134,0.0726
+Main spec,Clean (hr ≤ 10%),,085.03,0.066
+Main spec,Clean (hr ≤ 10%),,162.01,0.0621
+Leave-one-out,Clean (hr ≤ 10%),019.02,141.01,0.3967
+Leave-one-out,Clean (hr ≤ 10%),019.02,019.03,0.3748
+Leave-one-out,Clean (hr ≤ 10%),019.02,035,0.1788
+Leave-one-out,Clean (hr ≤ 10%),019.02,152.13,0.0496
+Leave-one-out,Clean (hr ≤ 10%),034.01,178,0.2983
+Leave-one-out,Clean (hr ≤ 10%),034.01,141.01,0.2971
+Leave-one-out,Clean (hr ≤ 10%),034.01,019.02,0.1848
+Leave-one-out,Clean (hr ≤ 10%),034.01,162.01,0.109
+Leave-one-out,Clean (hr ≤ 10%),034.01,085.03,0.0954
+Leave-one-out,Clean (hr ≤ 10%),034.01,085.01,0.0154
+Leave-one-out,Clean (hr ≤ 10%),085.03,034.01,0.392
+Leave-one-out,Clean (hr ≤ 10%),085.03,019.02,0.2126
+Leave-one-out,Clean (hr ≤ 10%),085.03,141.01,0.1786
+Leave-one-out,Clean (hr ≤ 10%),085.03,152.13,0.1267
+Leave-one-out,Clean (hr ≤ 10%),085.03,134,0.09
+Leave-one-out,Clean (hr ≤ 10%),134,034.01,0.3269
+Leave-one-out,Clean (hr ≤ 10%),134,141.01,0.2734
+Leave-one-out,Clean (hr ≤ 10%),134,019.02,0.1824
+Leave-one-out,Clean (hr ≤ 10%),134,162.01,0.1042
+Leave-one-out,Clean (hr ≤ 10%),134,085.03,0.0765
+Leave-one-out,Clean (hr ≤ 10%),134,178,0.0366
+Leave-one-out,Clean (hr ≤ 10%),141.01,019.02,0.2892
+Leave-one-out,Clean (hr ≤ 10%),141.01,034.01,0.2524
+Leave-one-out,Clean (hr ≤ 10%),141.01,134,0.2395
+Leave-one-out,Clean (hr ≤ 10%),141.01,019.03,0.1802
+Leave-one-out,Clean (hr ≤ 10%),141.01,085.03,0.0387
+Leave-one-out,Clean (hr ≤ 10%),162.01,034.01,0.394
+Leave-one-out,Clean (hr ≤ 10%),162.01,019.02,0.2276
+Leave-one-out,Clean (hr ≤ 10%),162.01,141.01,0.1721
+Leave-one-out,Clean (hr ≤ 10%),162.01,134,0.1159
+Leave-one-out,Clean (hr ≤ 10%),162.01,152.13,0.0632
+Leave-one-out,Clean (hr ≤ 10%),162.01,085.03,0.0272
+"Screen 2016–2022, at least one year covered",Full,,034.01,0.3584
+"Screen 2016–2022, at least one year covered",Full,,141.01,0.2275
+"Screen 2016–2022, at least one year covered",Full,,019.02,0.2088
+"Screen 2016–2022, at least one year covered",Full,,085.03,0.0675
+"Screen 2016–2022, at least one year covered",Full,,162.01,0.0645
+"Screen 2016–2022, at least one year covered",Full,,134,0.0627
+"Screen 2016–2022, at least one year covered",Full,,152.05,0.0106
+"Screen 2016–2022, at least one year covered",Clean (hr ≤ 10%),,034.01,0.3688
+"Screen 2016–2022, at least one year covered",Clean (hr ≤ 10%),,141.01,0.2166
+"Screen 2016–2022, at least one year covered",Clean (hr ≤ 10%),,019.02,0.2138
+"Screen 2016–2022, at least one year covered",Clean (hr ≤ 10%),,134,0.0726
+"Screen 2016–2022, at least one year covered",Clean (hr ≤ 10%),,085.03,0.066
+"Screen 2016–2022, at least one year covered",Clean (hr ≤ 10%),,162.01,0.0621
+Screen 2019–2024 (previous main spec),Full,,034.01,0.3584
+Screen 2019–2024 (previous main spec),Full,,141.01,0.2275
+Screen 2019–2024 (previous main spec),Full,,019.02,0.2088
+Screen 2019–2024 (previous main spec),Full,,085.03,0.0675
+Screen 2019–2024 (previous main spec),Full,,162.01,0.0645
+Screen 2019–2024 (previous main spec),Full,,134,0.0627
+Screen 2019–2024 (previous main spec),Full,,152.05,0.0106
+Screen 2019–2024 (previous main spec),Clean (hr ≤ 10%),,034.01,0.3688
+Screen 2019–2024 (previous main spec),Clean (hr ≤ 10%),,141.01,0.2166
+Screen 2019–2024 (previous main spec),Clean (hr ≤ 10%),,019.02,0.2138
+Screen 2019–2024 (previous main spec),Clean (hr ≤ 10%),,134,0.0726
+Screen 2019–2024 (previous main spec),Clean (hr ≤ 10%),,085.03,0.066
+Screen 2019–2024 (previous main spec),Clean (hr ≤ 10%),,162.01,0.0621
+In-time placebo 2014,Full,,178,0.3011
+In-time placebo 2014,Full,,019.02,0.2284
+In-time placebo 2014,Full,,141.01,0.2089
+In-time placebo 2014,Full,,134,0.1354
+In-time placebo 2014,Full,,085.03,0.0497
+In-time placebo 2014,Full,,162.01,0.0461
+In-time placebo 2014,Full,,152.13,0.0304
+In-time placebo 2014,Clean (hr ≤ 10%),,178,0.3011
+In-time placebo 2014,Clean (hr ≤ 10%),,019.02,0.2284
+In-time placebo 2014,Clean (hr ≤ 10%),,141.01,0.2089
+In-time placebo 2014,Clean (hr ≤ 10%),,134,0.1354
+In-time placebo 2014,Clean (hr ≤ 10%),,085.03,0.0497
+In-time placebo 2014,Clean (hr ≤ 10%),,162.01,0.0461
+In-time placebo 2014,Clean (hr ≤ 10%),,152.13,0.0304
+Treatment 2017,Full,,034.01,0.3203
+Treatment 2017,Full,,019.02,0.2126
+Treatment 2017,Full,,141.01,0.2032
+Treatment 2017,Full,,162.01,0.0753
+Treatment 2017,Full,,085.03,0.0682
+Treatment 2017,Full,,134,0.0671
+Treatment 2017,Full,,011,0.0533
+Treatment 2017,Clean (hr ≤ 10%),,034.01,0.368
+Treatment 2017,Clean (hr ≤ 10%),,019.02,0.2428
+Treatment 2017,Clean (hr ≤ 10%),,141.01,0.1545
+Treatment 2017,Clean (hr ≤ 10%),,134,0.1431
+Treatment 2017,Clean (hr ≤ 10%),,085.03,0.0419
+Treatment 2017,Clean (hr ≤ 10%),,152.13,0.0372
+Treatment 2017,Clean (hr ≤ 10%),,162.01,0.0125
+Type I price,Full,,141.01,0.2811
+Type I price,Full,,019.02,0.2395
+Type I price,Full,,085.03,0.1164
+Type I price,Full,,134,0.1078
+Type I price,Full,,029,0.0847
+Type I price,Full,,005,0.0336
+Type I price,Full,,162.01,0.016
+Type I price,Full,,103.06,0.0151
+Type I price,Full,,175,0.0129
+Type I price,Full,,080.01,0.0083
+Type I price,Full,,141.03,0.0057
+Type I price,Full,,154.01,0.0026
+Type I price,Full,,141.04,0.0024
+Type I price,Full,,077,0.0021
+Type I price,Full,,033.01,0.0017
+Type I price,Full,,141.02,0.0016
+Type I price,Full,,152.13,0.0016
+Type I price,Full,,152.09,0.0015
+Type I price,Full,,129,0.0015
+Type I price,Full,,019.03,0.0014
+Type I price,Full,,019.01,0.0013
+Type I price,Full,,090.01,0.0013
+Type I price,Full,,182,0.0013
+Type I price,Full,,041,0.0013
+Type I price,Full,,033.02,0.0013
+Type I price,Full,,105,0.0013
+Type I price,Full,,099,0.0012
+Type I price,Full,,072,0.0012
+Type I price,Full,,161.02,0.0011
+Type I price,Full,,022.01,0.0011
+Type I price,Full,,086.01,0.0011
+Type I price,Full,,145,0.0011
+Type I price,Full,,010,0.0011
+Type I price,Full,,087,0.001
+Type I price,Full,,176,0.001
+Type I price,Full,,161.01,0.001
+Type I price,Full,,161.04,0.001
+Type I price,Full,,161.14,0.001
+Type I price,Full,,084,0.0009
+Type I price,Full,,159,0.0009
+Type I price,Full,,161.12,0.0009
+Type I price,Full,,161.06,0.0009
+Type I price,Full,,103.02,0.0009
+Type I price,Full,,015,0.0009
+Type I price,Full,,004.04,0.0008
+Type I price,Full,,161.09,0.0008
+Type I price,Full,,143,0.0008
+Type I price,Full,,125,0.0008
+Type I price,Full,,065,0.0008
+Type I price,Full,,035,0.0007
+Type I price,Full,,075,0.0007
+Type I price,Full,,053,0.0007
+Type I price,Full,,123,0.0007
+Type I price,Full,,017.01,0.0007
+Type I price,Full,,161.08,0.0007
+Type I price,Full,,168,0.0007
+Type I price,Full,,103.01,0.0007
+Type I price,Full,,044,0.0007
+Type I price,Full,,141.05,0.0007
+Type I price,Full,,002.01,0.0007
+Type I price,Full,,161.03,0.0006
+Type I price,Full,,170,0.0006
+Type I price,Full,,042.01,0.0006
+Type I price,Full,,012,0.0006
+Type I price,Full,,059,0.0006
+Type I price,Full,,169,0.0006
+Type I price,Full,,147.01,0.0006
+Type I price,Full,,003.01,0.0006
+Type I price,Full,,011,0.0006
+Type I price,Full,,112,0.0005
+Type I price,Full,,161.11,0.0005
+Type I price,Full,,070.02,0.0005
+Type I price,Full,,018,0.0005
+Type I price,Full,,007.01,0.0005
+Type I price,Full,,004.01,0.0005
+Type I price,Full,,050,0.0005
+Type I price,Full,,070.01,0.0005
+Type I price,Full,,031,0.0005
+Type I price,Full,,071.02,0.0005
+Type I price,Full,,032,0.0005
+Type I price,Full,,093,0.0005
+Type I price,Full,,108,0.0005
+Type I price,Full,,104,0.0005
+Type I price,Full,,115,0.0005
+Type I price,Full,,048,0.0004
+Type I price,Full,,085.01,0.0004
+Type I price,Full,,152.08,0.0004
+Type I price,Full,,016,0.0004
+Type I price,Full,,140,0.0004
+Type I price,Full,,038.02,0.0004
+Type I price,Full,,152.05,0.0004
+Type I price,Full,,148.28,0.0004
+Type I price,Full,,148.27,0.0004
+Type I price,Full,,148.26,0.0004
+Type I price,Full,,152.11,0.0004
+Type I price,Full,,071.01,0.0004
+Type I price,Full,,034.01,0.0004
+Type I price,Full,,178,0.0003
+Type I price,Full,,152.03,0.0003
+Type I price,Full,,043.01,0.0003
+Type I price,Full,,030.01,0.0003
+Type I price,Full,,057,0.0003
+Type I price,Full,,038.01,0.0003
+Type I price,Full,,067,0.0003
+Type I price,Full,,117.01,0.0003
+Type I price,Full,,147.06,0.0003
+Type I price,Full,,147.03,0.0003
+Type I price,Full,,068.01,0.0003
+Type I price,Full,,147.02,0.0003
+Type I price,Full,,147.05,0.0003
+Type I price,Full,,185,0.0003
+Type I price,Full,,152.07,0.0002
+Type I price,Full,,147.04,0.0002
+Type I price,Full,,179,0.0002
+Type I price,Full,,110,0.0002
+Type I price,Full,,146,0.0002
+Type I price,Full,,163,0.0002
+Type I price,Full,,073.01,0.0002
+Type I price,Full,,147.08,0.0002
+Type I price,Full,,055.01,0.0002
+Type I price,Full,,184,0.0001
+Type I price,Clean (hr ≤ 10%),,141.01,0.258
+Type I price,Clean (hr ≤ 10%),,019.02,0.2418
+Type I price,Clean (hr ≤ 10%),,134,0.1127
+Type I price,Clean (hr ≤ 10%),,029,0.1092
+Type I price,Clean (hr ≤ 10%),,085.03,0.1071
+Type I price,Clean (hr ≤ 10%),,103.06,0.0515
+Type I price,Clean (hr ≤ 10%),,162.01,0.0222
+Type I price,Clean (hr ≤ 10%),,072,0.0187
+Type I price,Clean (hr ≤ 10%),,182,0.0143
+Type I price,Clean (hr ≤ 10%),,147.01,0.0104
+Type I price,Clean (hr ≤ 10%),,175,0.0083
+Type I price,Clean (hr ≤ 10%),,071.02,0.0074
+Type I price,Clean (hr ≤ 10%),,019.03,0.005
+Type I price,Clean (hr ≤ 10%),,077,0.0033
+Type I price,Clean (hr ≤ 10%),,141.03,0.002
+Type I price,Clean (hr ≤ 10%),,176,0.0015
+Type I price,Clean (hr ≤ 10%),,019.01,0.0014
+Type I price,Clean (hr ≤ 10%),,161.12,0.0014
+Type I price,Clean (hr ≤ 10%),,090.01,0.0013
+Type I price,Clean (hr ≤ 10%),,059,0.0011
+Type I price,Clean (hr ≤ 10%),,015,0.0011
+Type I price,Clean (hr ≤ 10%),,143,0.0011
+Type I price,Clean (hr ≤ 10%),,044,0.001
+Type I price,Clean (hr ≤ 10%),,141.04,0.001
+Type I price,Clean (hr ≤ 10%),,161.01,0.0009
+Type I price,Clean (hr ≤ 10%),,161.09,0.0009
+Type I price,Clean (hr ≤ 10%),,161.04,0.0008
+Type I price,Clean (hr ≤ 10%),,141.02,0.0008
+Type I price,Clean (hr ≤ 10%),,161.08,0.0007
+Type I price,Clean (hr ≤ 10%),,103.02,0.0007
+Type I price,Clean (hr ≤ 10%),,053,0.0007
+Type I price,Clean (hr ≤ 10%),,159,0.0006
+Type I price,Clean (hr ≤ 10%),,103.01,0.0006
+Type I price,Clean (hr ≤ 10%),,032,0.0005
+Type I price,Clean (hr ≤ 10%),,141.05,0.0005
+Type I price,Clean (hr ≤ 10%),,152.13,0.0005
+Type I price,Clean (hr ≤ 10%),,170,0.0005
+Type I price,Clean (hr ≤ 10%),,034.01,0.0005
+Type I price,Clean (hr ≤ 10%),,038.02,0.0005
+Type I price,Clean (hr ≤ 10%),,003.01,0.0005
+Type I price,Clean (hr ≤ 10%),,112,0.0005
+Type I price,Clean (hr ≤ 10%),,161.11,0.0004
+Type I price,Clean (hr ≤ 10%),,152.09,0.0004
+Type I price,Clean (hr ≤ 10%),,012,0.0004
+Type I price,Clean (hr ≤ 10%),,007.01,0.0004
+Type I price,Clean (hr ≤ 10%),,035,0.0003
+Type I price,Clean (hr ≤ 10%),,168,0.0003
+Type I price,Clean (hr ≤ 10%),,085.01,0.0003
+Type I price,Clean (hr ≤ 10%),,038.01,0.0003
+Type I price,Clean (hr ≤ 10%),,043.01,0.0003
+Type I price,Clean (hr ≤ 10%),,071.01,0.0003
+Type I price,Clean (hr ≤ 10%),,030.01,0.0002
+Type I price,Clean (hr ≤ 10%),,022.01,0.0002
+Type I price,Clean (hr ≤ 10%),,178,0.0002
+Type I price,Clean (hr ≤ 10%),,152.08,0.0002
+Type I price,Clean (hr ≤ 10%),,067,0.0002
+Type I price,Clean (hr ≤ 10%),,152.03,0.0002
+Type I price,Clean (hr ≤ 10%),,169,0.0001
+Type I price,Clean (hr ≤ 10%),,154.01,0.0001
+Type I price,Clean (hr ≤ 10%),,115,0.0001
+Type I price,Clean (hr ≤ 10%),,147.03,0.0001
+Type I price,Clean (hr ≤ 10%),,147.06,0.0001
+Type I price,Clean (hr ≤ 10%),,050,0.0001
+Type I price,Clean (hr ≤ 10%),,148.28,0.0001
+Type I price,Clean (hr ≤ 10%),,148.27,0.0001
+Type I price,Clean (hr ≤ 10%),,179,0.0001
+Type I price,Clean (hr ≤ 10%),,147.02,0.0001
+Type I price,Clean (hr ≤ 10%),,104,0.0001
+Type I price,Clean (hr ≤ 10%),,147.04,0.0001
+Type II price,Full,,152.11,0.5078
+Type II price,Full,,141.01,0.1746
+Type II price,Full,,162.01,0.1189
+Type II price,Full,,019.02,0.1052
+Type II price,Full,,175,0.0837
+Type II price,Full,,085.03,0.0097
+Type II price,Clean (hr ≤ 10%),,034.01,0.3504
+Type II price,Clean (hr ≤ 10%),,141.01,0.2755
+Type II price,Clean (hr ≤ 10%),,019.02,0.176
+Type II price,Clean (hr ≤ 10%),,085.03,0.0841
+Type II price,Clean (hr ≤ 10%),,162.01,0.0671
+Type II price,Clean (hr ≤ 10%),,175,0.0343
+Type II price,Clean (hr ≤ 10%),,152.06,0.0126
+Long series 2002–2022,Full,,141.01,0.5397
+Long series 2002–2022,Full,,057,0.2129
+Long series 2002–2022,Full,,073.01,0.193
+Long series 2002–2022,Full,,161.01,0.0544
+Long series 2002–2022,Clean (hr ≤ 10%),,141.01,0.571
+Long series 2002–2022,Clean (hr ≤ 10%),,073.01,0.2676
+Long series 2002–2022,Clean (hr ≤ 10%),,161.01,0.1614
+Size-restricted (20–100 GWh),Full,,103.01,1.0
+Size-restricted (20–100 GWh),Clean (hr ≤ 10%),,103.01,1.0
+"Demeaned, gas-majority donors",Full,,035,0.6981
+"Demeaned, gas-majority donors",Full,,112,0.3019
+"Demeaned, gas-majority donors",Clean (hr ≤ 10%),,035,0.6981
+"Demeaned, gas-majority donors",Clean (hr ≤ 10%),,112,0.3019

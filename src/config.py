@@ -7,7 +7,6 @@ RAW_PRODUCTION = ROOT / "data" / "raw" / "production"
 PROCESSED = ROOT / "data" / "processed"
 FIGURES = ROOT / "outputs" / "figures"
 RESULTS = ROOT / "outputs" / "results"
-
 for p in (PROCESSED, FIGURES, RESULTS):
     p.mkdir(parents=True, exist_ok=True)
 

@@ -1,4 +1,4 @@
-"""Step 26: paper Figures 1 and 2, the two panels of step 24's mantsala_context.png as separate images.
+"""Step 26: paper Figures 1 and 2 (until 2026-12-12 also drawn as one two-panel figure by step 24, now archived).
 
 Same style as step 14's scm_clean_paths.png: 16 cm wide, 9 pt, no title inside the image, no source footer.
 Both shade the post period Jan 2016 - Jan 2022 (ending at 2022.0) with a dotted line at Jan 2016.

@@ -1,6 +1,6 @@
 """Step 23: replication check (#studyreplication): the main specification refitted with an independent solver.
 
-scpi_pkg (src/scm_scpi.py, cvxpy) and step 06's own scipy solver (scm_weights: bounded least squares,
+scpi_pkg (src/scm_scpi.py, cvxpy) and an independent scipy solver (src/scm_helpers.py scm_weights, formerly step 06: bounded least squares,
 lsq_linear method='bvls', sum-to-one enforced by a heavily weighted extra row) solve the same problem:
 minimise the pre-period sum of squared gaps over w >= 0, sum w = 1. For each pool this compares the donor
 weights, the pre-period objective, the ATT and the placebo p-value (every placebo refitted with both solvers).
@@ -12,15 +12,15 @@ import importlib
 import numpy as np
 import pandas as pd
 import scm_scpi as sc
+import scm_helpers as h
 from config import RESULTS, TREATED
 
 s16 = importlib.import_module("16_scm_pool_cutoffs_mde")
-s06 = importlib.import_module("06_scm_explore")
 S, PRE, POST = s16.S, s16.PRE, s16.POST
 
 
 def fit_scipy(treated, ctrls):
-    w = s06.scm_weights(S.loc[PRE, treated].values, S.loc[PRE, ctrls].values)
+    w = h.scm_weights(S.loc[PRE, treated].values, S.loc[PRE, ctrls].values)
     gaps = S[treated] - S[ctrls].values @ w
     return gaps, pd.Series(w, index=ctrls)
 

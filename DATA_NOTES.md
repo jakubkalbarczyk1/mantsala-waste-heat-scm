@@ -1,5 +1,14 @@
 # Data notes: Energiateollisuus district heating price statistics
 
+> **Final specification (2026-12-12).** Donor screen: heat-recovery share checked in every year 2016–2022
+> (own rows, else the network or company total reporting the donor that year); 127 donors → 120 screened
+> (106 from own rows in every year, 14 using a successor in at least one year), 7 unscreenable; 75 clean
+> (hr_share ≤ 10% in every year). Main spec: pre-RMSPE 0.49 / 0.49, ATT −1.00 / −0.93, p 0.69 / 0.76
+> (clean / full). The scpi prediction intervals are dropped (section below). Prices are nominal (no
+> deflation anywhere in steps 01–04). Sections below dated earlier are kept as a record; where they give
+> other pool sizes (73 / 122, 81 / 127) they describe superseded rules. Steps that feed no paper exhibit are
+> in `archive/src/` and reproduce at git tag `history-2026-12`.
+
 Source: https://energia.fi/tilastot/kaukolampotilastot/kaukolammon-hinta/ (4 Excel files, downloaded 2026-09-23).
 Semiannual prices (1 Jan, 1 Jul), tax-inclusive, EUR/MWh, per network and building type.
 
@@ -13,6 +22,15 @@ Semiannual prices (1 Jan, 1 Jul), tax-inclusive, EUR/MWh, per network and buildi
 - **Method break, July 2010:** old method = 5 building types (I-V), new = 3 (I = 18 MWh house, II = 150 MWh, III = 600 MWh / 80-apartment block). July 2010 is published under BOTH methods (`method` column) -> use it to splice if needed. Old and new type labels are NOT the same buildings.
 - **Network IDs:** pre-2011 IDs lack a network suffix (e.g. `114`); after the 2011 network splits they become `114.01`, `114.02`. Mapped X -> X.01 when X.01 exists (assumes the main network kept .01; verify for each treated unit). 2005 sheets have no ID column; IDs filled by exact name match. 58 rows still have no ID; 30 IDs may have lost a trailing zero (float parsing) - flagged `id_suspect`.
 - **Totals:** ~1.4% of rows have total != energy + fixed in the source files (e.g. Mäntsälä Jan 2015). Kept as reported.
+- **Mäntsälä 2015 fixed fee:** in both 2015 tables (Jan, Jul) Mäntsälä's Type III fixed fee is 7.63 €/MWh, equal
+  to the Saari network's, against 8.85 in Jul 2014 and Jan 2016. The Jan 2015 published total (111.79) is Saari's
+  total. The outcome is energy + fixed = 103.16 (step 07 checks this); the fixed fee is kept as published.
+- **Lieksa label under 152.05:** 152.05 is Forssa ("Vapo Oy, Forssa" to 2019, then "Nevel Oy, Forssa"), but its
+  Jul 2009 and Jan 2010 rows are named "Vapo Oy, Lieksa" (Lieksa is 152.03). Only the long series (from 2002)
+  uses those periods; Forssa's weight is 0 (clean) / 0.011 (full). Not corrected.
+- **Identical Fortum series:** 148.26 Espoo, 148.27 Kauniainen and 148.28 Kirkkonummi have identical price
+  series, so as placebos each is matched by its twins and their placebo ratios are uninformative. Kept, so
+  the placebo set is not hand-picked.
 - **Seasonal pricing:** from 2016 a flag `seasonal`; energy fee is ET's annualised value.
 
 ## Mäntsälä (treated unit)
@@ -437,3 +455,10 @@ maximum hr_share 2016–2022: Mynämäki 152.11 0.275 (12.7%), Kristiinankaupunk
 011 0.194 (14.4%), Ulvila 134 0.147 (0%), Hammaslahti 152.13 0.073 (0%), Inari 162.01 0.066 (0%),
 Juankoski 034.01 0.019 (7.5%). Weight on donors above 10%: 0.469 (Mynämäki and Imatra), as in the
 fit without Juankoski (0.425).
+
+## Gas-majority donors (2026-12-12)
+
+Natural gas > 50% of fuel input, 2010–2015 average (`sh_gas` from step 19, own 2010–2015 production rows):
+**13 of the 127** non-Mäntsälä networks in the Type III panel (19 have no 2010–2015 fuel data); **13 of the
+120** in the full pool (14 without data) and **9 of the 75** in the clean pool (12 without data). Mäntsälä:
+90%. These 9 / 13 are the donors of the demeaned gas-majority check in step 18 (Appendix D).

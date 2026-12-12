@@ -35,7 +35,7 @@ from config import RESULTS, TREATED
 
 warnings.filterwarnings("ignore")
 s16 = importlib.import_module("16_scm_pool_cutoffs_mde")
-s19 = importlib.import_module("19_covariate_screen")
+import covariates as s19
 S, PRE, POST = s16.S, s16.PRE, s16.POST
 POOL = s16.clean_pool(s16.donors, 0.10)
 assert len(POOL) == 75
