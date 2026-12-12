@@ -1,6 +1,6 @@
 covariate,unit,mantsala,synthetic,donor_mean,n_donors_with_data,synth_weight_with_data
-Log heat supply,log GWh,3.7256,2.4424,4.1298,63,0.934
-CHP production,share of years,0.0,0.066,0.1667,68,1.0
-Heat density,MWh/m,1.3404,1.4575,1.7935,67,1.0
+Log heat supply,log GWh,3.7256,2.3191,4.0474,73,1.0
+CHP production,share of years,0.0,0.066,0.1689,73,1.0
+Heat density,MWh/m,1.3404,1.448,1.7671,72,1.0
 Fixed-fee share of Type III price,share,0.0944,0.1279,0.1345,75,1.0
 Pre-period mean price,€/MWh,98.2135,98.1758,74.3029,75,1.0

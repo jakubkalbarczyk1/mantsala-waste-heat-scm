@@ -258,3 +258,118 @@ interval's guaranteed coverage is at least 90%):
 
 Sensitivity grid (clean, 12 settings): mean intervals from [−8.90, +1.33] to [−9.20, +1.34]; 5 of 13
 below 0 in every setting.
+
+## Suomu (085.03) log-supply proxy for the balance table (2026-12-12)
+
+**Problem.** Suomu carries 6.6% of the main-spec synthetic but has no production rows of its own in any
+year 2010–2024; it is reported only inside the Kemijärvi company total (085). Under the company-total
+rule its log supply was missing, so the log-supply row of the balance table covered 93% of synthetic
+weight. Checked before choosing a proxy: no own rows 2016–2024 in any raw production file (so no
+Lumijoki-style proxy), and no network-level customers, network length or heat delivered that split 085.
+The only Suomu-specific data is Table 4, the plant list: in the 2010 list Suomu has three boilers
+(0.4 MW from 2006, 1.1 MW from 2009, 3.5 MW from 2010), oil-fired ("kpö", "tept").
+
+**Decision (Jakub).** Capacity-based estimate, balance table only: Suomu's 2010–2015 supply = 085's
+2010–2015 average supply (96.5 GWh) × Suomu's share of 085's installed heat capacity in the 2010 plant
+list (5.0 of 72.3 MW = 6.9%) = **6.7 GWh** (log 1.90). Computed in step 15 from the raw
+`Vuositaulukot10.xls` Table 4. It likely overstates Suomu's supply: its plants are oil-fired peak
+boilers that run little, while base load comes from the peat plant and the KeVo unit. The estimate is
+footnoted as such in `scm_balance_table.md`.
+
+**Scope.** Used only for the balance-table row. The covariates-as-predictors fit (step 15) and the step
+18 robustness checks keep the company-total rule, so their pools and results are unchanged.
+
+**Result (step 15 rerun only).** Log heat supply: synthetic 2.44 → **2.41**, donor-pool average 4.13 →
+4.09 (64 donors with data, was 63), coverage 93% → **100%**. Main-spec weights, ATT (−1.00) and p-values
+unchanged; covariates-as-predictors fit unchanged (62 donors, ATT +5.30, p 0.23).
+
+## One proxy rule for the balance-table covariates (2026-12-12, supersedes the Suomu-only proxy above)
+
+**Decision (Jakub).** One rule for each donor and each production covariate in the balance table (log
+supply, CHP, heat density), applied in step 15 for the balance table only:
+
+1. own 2010–2015 rows;
+2. otherwise own rows from the nearest years after 2015 (implemented as up to six years, the length of
+   2010–2015);
+3. otherwise the company total allocated by the donor's share of the company's installed heat capacity
+   in the 2010 plant list (Table 4, `Vuositaulukot10.xls`). Log supply = mean log company supply 2010–2015
+   + log share. CHP and density take the company value: one common share leaves a ratio unchanged.
+
+Otherwise missing. Fixed-fee share and pre-period mean price come from each donor's own prices. The
+covariates-as-predictors fit (step 15) and the step 18 checks keep step 19's values, so their pools and
+results are unchanged.
+
+**What counts as "own".** A company row counts as a donor's own row only if the company had one priced
+network in 2010–2015 (price file). This is stricter than step 19's rule, which counts priced networks in
+the series panel. It reclassifies Inari (162.01, Inergia also priced Ivalo and Saariselkä), Tammisaari
+(154.01) and Uusikaupunki (073.01, own row only in 2014) from own rows to company totals. Inari carries
+weight 0.062: it used the whole Inergia total (38.2 GWh) before and now uses 24.7% of it (9.4 GWh).
+
+**Donors on rule 2 or 3** (13 of 75; `outputs/results/scm_balance_proxies.csv`):
+
+| Donor | Weight | Rule | Basis | Supply (GWh) |
+|---|---:|---|---|---:|
+| Lumijoki 141.01 | 0.217 | 2 | own 2020–2024 | 3.94 |
+| Suomu 085.03 | 0.066 | 3 | 5.0 of 72.3 MW of Kemijärvi (085) | 6.62 |
+| Inari 162.01 | 0.062 | 3 | 4.5 of 18.2 MW of Inergia (162) | 9.43 |
+| Muhos 141.02 | 0 | 2 | own 2020–2024 | 34.20 |
+| Tyrnävä 141.03 | 0 | 2 | own 2020–2024 | 10.32 |
+| Liminka 141.04 | 0 | 2 | own 2020–2024 | 21.76 |
+| Kempele 141.05 | 0 | 2 | own 2020–2024 | 93.48 |
+| Hammaslahti 152.13 | 0 | 2 | own 2016–2019 (was 2016–2018) | 8.60 |
+| Reposaari 019.03 | 0 | 3 | 3 of 407 MW of Pori Energia (019) | 4.99 |
+| Seinäjoki 071.01 | 0 | 3 | 144 of 149 MW of Seinäjoen Energia (071) | 456.20 |
+| Peräseinäjoki 071.02 | 0 | 3 | 5 of 149 MW (071) | 15.84 |
+| Kemijärvi keskusta 085.01 | 0 | 3 | 58.9 of 72.3 MW (085; Turvelaitos, Seinälä, Ammattikoulu, KeVo) | 77.95 |
+| Tammisaari 154.01 | 0 | 3 | 56 of 56 MW of Raseborg (154) | 117.79 |
+
+Still missing: Kouvola keskusta / taajama (038.01 / 038.02), weight 0; their plants cannot be split
+between the two networks. Caveats on rule-3 rows: Tammisaari's share is 100% because the 2010 plant list
+shows no plants for Pohja or Karjaa, so its value equals the company total. Pori Energia's 2013–2015
+total includes Harjavalta and Kristiinankaupunki, which are not in the 2010 plant list, so Reposaari is
+slightly overstated. The Suomu value is 6.62 GWh, not 6.7: it now averages logs (as rule 1 does), not
+supplies.
+
+**Check of rule 3 on Lumijoki.** Rule 3 from the Oulun Seudun Sähkö total gives 1.38 GWh (0.7 of
+74.9 MW, 0.9% of 147.7 GWh). Lumijoki's own 2020–2024 supply is 3.94 GWh, about three times as much.
+The years differ, but capacity share is clearly a rough guide to output, and the error need not go in
+the direction expected for peak boilers. The footnote says so and no longer claims an overstatement.
+
+**Result (step 15 rerun only).** Log heat supply: synthetic 2.41 → **2.32** (2.44 with no proxy), donor
+average 4.09 → 4.05, donors with data 64 → 73, coverage 100%. CHP: synthetic 0.066 (unchanged), donor
+average 0.167 → 0.169 (68 → 73 donors). Density: synthetic 1.458 → **1.448**, donor average 1.79 → 1.77
+(67 → 72 donors). Fixed-fee share and pre-period mean price unchanged. Main-spec weights, ATT (−1.00),
+p-values and the covariates-as-predictors fit (62 donors, +5.30, p 0.23) unchanged.
+
+## Kouvola (038.01 / 038.02): proxy attempt for log supply, not applied (2026-12-12)
+
+Both networks have weight 0 and stay missing for the balance table's production covariates (they are
+listed as "missing" in `outputs/results/scm_balance_proxies.csv`). Methods tried in order:
+
+1. **Own rows in any year 2016–2024: none.** No Kouvola network has a production row in any year
+   2010–2024; only the company row 038 ("Vari Oy, Kouvola", later "KSS Lämpö Oy, Kouvola", 440–520 GWh/yr).
+2. **Plant names matched to areas: not possible.** In 2010–2015 the company priced four networks: Kouvola
+   keskusta (038.01), Kouvola taajama (038.02), Kouvola (038.03, to 2012) and Kuusankoski (038.04, to
+   2012). The 2010 plant list (Table 4) has six heat-only boilers. Three are "Kuusankoski, keskusta"
+   (28 MW, so 038.04, not in the pool). The other three are Kiskokatu (48 MW), Kekkurintie (24 MW) and
+   Keltakangas (4.8 MW). No name identifies keskusta or taajama, and any of them could belong to 038.03.
+   In addition, 84–91% of 038's 2010–2015 supply was purchased heat, so own boiler capacity would split
+   only a small part of the total.
+3. **Range (reported, not applied).** Donor-pool log-supply average if the two networks together get a
+   share f of 038's 2010–2015 total (mean log supply 6.158, about 473 GWh), split s / 1−s between them.
+   Current average without them: 4.047 (73 donors).
+
+| f \ split | 10/90 | 25/75 | 50/50 |
+|---|---:|---:|---:|
+| 1% (≈ 4.7 GWh) | 3.949 | 3.959 | 3.962 |
+| 5% | 3.992 | 4.001 | 4.005 |
+| 10% | 4.010 | 4.020 | 4.024 |
+| 25% | 4.035 | 4.044 | 4.048 |
+| 50% | 4.053 | 4.063 | 4.067 |
+| 75% | 4.064 | 4.074 | 4.078 |
+| 100% (≈ 473 GWh) | 4.072 | 4.081 | 4.085 |
+
+At f = 0 the log is undefined, so the average has no lower bound. A floor: if both networks were the size
+of the smallest pool donor (Lumijoki, 3.9 GWh), the average would be 3.976. Over 1–100% it moves from
+3.95 to 4.09, against 4.05 now. The synthetic value (2.32) and the coverage (100%) cannot change because
+both networks have weight 0.

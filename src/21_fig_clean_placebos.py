@@ -21,6 +21,7 @@ s16 = importlib.import_module("16_scm_pool_cutoffs_mde")
 S, PRE, POST = s16.S, s16.PRE, s16.POST
 POOL = s16.clean_pool(s16.donors, 0.10)
 assert len(POOL) == 75
+# No titles inside the images (2026-12-12): the paper's captions carry them.
 FOOT = (f"Type III price. {len(POOL)} screened clean donors (hr_share ≤ 10% in every year 2016–2022), all 11 semiannual prices "
         "Jul 2010 – Jul 2015, equal V, scpi_pkg simplex weights.")
 
@@ -46,11 +47,10 @@ def main():
 
     # gaps
     fig, ax = plt.subplots(figsize=(10, 4.6))
-    ax.plot(S.index, gaps.values, color="#d62728", lw=2.2, label=f"Mäntsälä − synthetic (ATT {att:+.2f} €/MWh)")
+    ax.plot(S.index, gaps.values, color="#d62728", lw=2.2, label=f"Mäntsälä − synthetic (ATT {att:+.2f} €/MWh)".replace("-", "−"))
     ax.axhline(0, color="#333", lw=0.8)
     style(ax)
-    ax.set_title("Gap: Mäntsälä − synthetic Mäntsälä, main specification", loc="left", fontsize=11)
-    ax.set_ylabel("€/MWh")
+    ax.set_ylabel("Gap, Mäntsälä − synthetic (€/MWh)")
     ax.legend(frameon=False, fontsize=9, loc="lower left")
     fig.text(0.01, 0.005, FOOT + f"\nPre-RMSPE {pre_r:.2f} €/MWh.", fontsize=7.5, color="#555")
     fig.tight_layout(rect=(0, 0.07, 1, 1))
@@ -63,11 +63,10 @@ def main():
         if k:
             ax.plot(S.index, g.values, color="#bbb", lw=0.7, alpha=0.8)
     ax.plot([], [], color="#bbb", lw=1, label=f"{n_keep} placebos (pre-RMSPE ≤ 5× Mäntsälä's)")
-    ax.plot(S.index, gaps.values, color="#d62728", lw=2.2, label=f"Mäntsälä (ATT {att:+.2f} €/MWh)")
+    ax.plot(S.index, gaps.values, color="#d62728", lw=2.2, label=f"Mäntsälä (ATT {att:+.2f} €/MWh)".replace("-", "−"))
     ax.axhline(0, color="#333", lw=0.8)
     style(ax)
-    ax.set_title("In-space placebos: gap for each donor treated as if it were Mäntsälä", loc="left", fontsize=11)
-    ax.set_ylabel("€/MWh")
+    ax.set_ylabel("Gap, unit − its synthetic (€/MWh)")
     ax.legend(frameon=False, fontsize=9, loc="upper left")
     fig.text(0.01, 0.005, FOOT + f"\nPlacebo p (post-RMSPE) = {p:.2f}; {p_all:.2f} with all {len(POOL)} placebos.",
              fontsize=7.5, color="#555")
@@ -81,13 +80,11 @@ def main():
     ax.axvline(post_r, color="#d62728", lw=2.2, label=f"Mäntsälä (post-RMSPE {post_r:.2f}, p = {p:.2f})")
     ax.grid(alpha=0.25)
     ax.spines[["top", "right"]].set_visible(False)
-    ax.set_title("Placebo distribution of the test statistic: post-period RMSPE", loc="left", fontsize=11)
     ax.set_xlabel("Post-period RMSPE, Jan 2016 – Jan 2022 (€/MWh)")
     ax.set_ylabel("Number of placebos")
     ax.legend(frameon=False, fontsize=9)
-    fig.text(0.01, 0.005, FOOT + "\np = (1 + #placebos with post-RMSPE ≥ Mäntsälä's) / (1 + #placebos).",
-             fontsize=7.5, color="#555")
-    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    # no footer (2026-12-12): the paper's caption carries it
+    fig.tight_layout()
     fig.savefig(FIGURES / "scm_clean_hr10_ratios.png", dpi=170)
     plt.close(fig)
     print(f"pre-RMSPE {pre_r:.3f}  ATT {att:+.2f}  post-RMSPE {post_r:.3f}  p {p:.2f} ({n_keep} kept)  p_all {p_all:.2f}")

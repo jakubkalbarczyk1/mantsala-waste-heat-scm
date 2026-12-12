@@ -18,6 +18,7 @@ Input:  data/processed/series_short.csv, production_panel.csv, prices_long.csv
 Output: outputs/results/scm_balance_table.csv      (main-spec balance, one row per kept covariate)
         outputs/results/scm_balance_table.md       (formatted table)
         outputs/results/scm_balance_weights.csv    (main-spec donor weights > 0.001)
+        outputs/results/scm_balance_proxies.csv    (donors on proxy rule 2 or 3, missing, Lumijoki check)
         outputs/results/scm_balance_summary.csv    (covariates-as-predictors robustness fit)
         outputs/results/scm_balance_predictors.csv (that fit: V, Mäntsälä, synthetic, donor mean)
 Usage: python src/15_scm_balance_table.py [--no-placebos]
@@ -46,6 +47,104 @@ LABELS = {"log_supply": ("Log heat supply", "log GWh"), "chp": ("CHP production"
 assert list(LABELS) == s19.KEPT
 COVS = [c for c in s19.KEPT if c != "pre_mean_price"]       # pre-period mean price is a price predictor
 VALS = {c: s19.cov_values(c) for c in s19.KEPT}
+
+
+# ---------------- one proxy rule for the balance table (2026-12-12, docs/DATA_NOTES.md) ----------------
+# BALANCE TABLE ONLY: the covariates-as-predictors fit below keeps step 19's values (VALS), so its pool
+# and results are unchanged. For each donor and each production covariate (log supply, CHP, density):
+#   1. own 2010-2015 rows (a company row counts as own only if the company had one priced network in
+#      2010-2015 in the price file);
+#   2. otherwise own rows from the nearest years after 2015 (up to six years, the length of 2010-2015);
+#   3. otherwise the company total allocated by the donor's share of the company's installed heat capacity
+#      in the 2010 plant list (Table 4, Vuositaulukot10.xls). Log supply = mean log company supply + log
+#      share; ratio variables (CHP, density) take the company value, since one common share leaves a
+#      ratio unchanged. Capacity is not output: rule-3 values are rough (Lumijoki check, DATA_NOTES).
+#   Otherwise missing. Price-based covariates (fixed-fee share, pre-period mean price) are always own.
+PROD_COVS = ["log_supply", "chp", "density_mwh_m"]
+NAMES = {"141.01": "Lumijoki", "085.03": "Suomu", "162.01": "Inari", "152.13": "Hammaslahti"}
+# Rule-3 plant attribution, by plant name in the 2010 plant list. Kouvola (038.01 / 038.02) is not
+# attributable (its plants cannot be split between keskusta and taajama), so those stay missing.
+RULE3_PLANTS = {"162.01": ["Inari"], "085.03": ["Suomu"],
+                "085.01": ["Turvelaitos", "Seinälä", "Ammattikoulu", "KeVo"],
+                "071.01": ["Kapernaumi", "Kasperi", "Epoks"],
+                "071.02": ["Peräseinäjoki Koulutie", "Peräseinäjoki Metallitie"],
+                "019.03": ["Reposaari"],
+                "154.01": ["Kabelgränds Värmecentral", "Björknäs biovärmecentral", "Björknäs kraftvärmeverk"]}
+VALIDATE = {"141.01": ["Lumijoki, Hopearanta"]}       # Lumijoki: rule 3 computed only to check rule 2
+
+
+def plant_list(co):
+    from config import RAW_PRODUCTION
+    t4 = pd.read_excel(RAW_PRODUCTION / "Vuositaulukot10.xls", sheet_name="Taul4", header=None)
+    start = t4.index[t4[1].astype(str).str.strip() == co][0]
+    out = []
+    for i in range(start + 1, len(t4)):
+        if pd.isna(t4.at[i, 2]) or pd.notna(t4.at[i, 1]):
+            break
+        out.append((str(t4.at[i, 2]).strip(), float(t4.at[i, 8])))
+    return out
+
+
+def proxy_values(units):
+    prod = s19.prod.drop_duplicates(["nid", "year", "price_nid"])
+    pr = pd.read_csv(s19.PROCESSED / "prices_long.csv", dtype={"nid": str}, low_memory=False)
+    pr = pr[pr.period.between(2010, 2015.5)]
+    n_priced = pr.nid.drop_duplicates().str.split(".").str[0].value_counts()
+    vals, rows = {c: {} for c in PROD_COVS}, []
+    for d, check in [(u, False) for u in units] + [(u, True) for u in VALIDATE]:
+        co = d.split(".")[0]
+        r = prod[prod.price_nid == d]
+        own = r[(r.nid == d) | ((r.nid == co) & (n_priced.get(co, 0) == 1))]
+        own_pre, own_post = own[own.year.between(2010, 2015)], own[own.year > 2015]
+        if check:
+            rule = "validation"
+        elif len(own_pre):
+            rule = "1"
+        elif len(own_post):
+            rule = "2"
+        elif d in RULE3_PLANTS:
+            rule = "3"
+        else:
+            rule = "missing"
+        info = dict(donor=d, rule=rule)
+        if rule == "1":
+            for c in PROD_COVS:
+                vals[c][d] = own_pre[c].mean()
+            info.update(years=f"{own_pre.year.min():.0f}–{own_pre.year.max():.0f} ({own_pre.year.nunique()})")
+        elif rule == "2":
+            yrs = sorted(own_post.year.unique())[:6]
+            sub = own_post[own_post.year.isin(yrs)]
+            for c in PROD_COVS:
+                vals[c][d] = sub[c].mean()
+            info.update(years=f"{min(yrs):.0f}–{max(yrs):.0f} ({len(yrs)})",
+                        supply_gwh=round(float(sub.supply_gwh.mean()), 2))
+        if rule in ("3", "validation"):
+            comp = prod[(prod.nid == co) & prod.year.between(2010, 2015)].drop_duplicates(["nid", "year"])
+            plants = plant_list(co)
+            names = (RULE3_PLANTS | VALIDATE)[d]
+            mw = sum(m for n, m in plants if n in names)
+            tot = sum(m for _, m in plants)
+            assert mw > 0 and all(any(n == p for p, _ in plants) for n in names), (d, names)
+            share = mw / tot
+            info.update(years=f"{comp.year.min():.0f}–{comp.year.max():.0f} ({comp.year.nunique()})",
+                        company=co, plant_mw=mw, company_mw=tot, capacity_share=round(share, 4),
+                        company_supply_gwh=round(float(comp.supply_gwh.mean()), 2),
+                        supply_gwh=round(float(np.exp(comp.log_supply.mean() + np.log(share))), 2))
+            if rule == "3":
+                vals["log_supply"][d] = comp.log_supply.mean() + np.log(share)
+                vals["chp"][d] = comp.chp.mean()
+                vals["density_mwh_m"][d] = comp.density_mwh_m.mean()
+            else:
+                own20 = prod[(prod.nid == d) & prod.year.between(2020, 2024)].drop_duplicates(["nid", "year"])
+                info.update(own_2020_2024_supply_gwh=round(float(own20.supply_gwh.mean()), 2))
+        rows.append(info)
+    return {c: pd.Series(v, dtype=float).dropna() for c, v in vals.items()}, pd.DataFrame(rows)
+
+
+PV, PROXY_TABLE = proxy_values(POOL)
+VALS_TABLE = {c: (PV[c] if c in PROD_COVS else VALS[c]) for c in s19.KEPT}
+for c in PROD_COVS:                                    # Mäntsälä keeps its step-19 value (company rows incl. Saari)
+    VALS_TABLE[c].loc[TREATED] = VALS[c][TREATED]
 
 
 # ---------------- covariates-as-predictors robustness fit ----------------
@@ -95,7 +194,7 @@ def main():
     m = dict(pre_rmspe=s16.rmspe(gaps_m, PRE), att=float(gaps_m.loc[POST].mean()))
     rows = []
     for c in s19.KEPT:
-        v = VALS[c]
+        v = VALS_TABLE[c]
         have = [d for d in POOL if d in v.index and pd.notna(v[d])]
         wc = W.reindex(have).fillna(0)
         label, unit = LABELS[c]
@@ -108,6 +207,12 @@ def main():
     W[W > 0.001].sort_values(ascending=False).round(4).rename("weight").rename_axis("donor") \
         .to_csv(RESULTS / "scm_balance_weights.csv")
     print(table.round(3).to_string(index=False), flush=True)
+    w_all = W.reindex(POOL).fillna(0)
+    pt = PROXY_TABLE.assign(weight=PROXY_TABLE.donor.map(w_all).round(4))
+    pt = pt[pt.rule != "1"].sort_values(["rule", "weight"], ascending=[True, False])
+    pt.to_csv(RESULTS / "scm_balance_proxies.csv", index=False)
+    v = pt[pt.rule == "validation"].iloc[0]
+    print(pt.to_string(index=False), flush=True)
 
     # ---------------- robustness: covariates as predictors ----------------
     print(f"Covariates-as-predictors pool: {len(COV_POOL)} of {len(POOL)} clean donors", flush=True)
@@ -140,15 +245,24 @@ def main():
            f"Jul 2010 – Jul 2015, equal V, scpi_pkg weights (pre-RMSPE {m['pre_rmspe']:.2f} €/MWh, ATT "
            f"{m['att']:+.2f} €/MWh). Synthetic values use the main-spec weights renormalised over the donors that "
            "have the covariate; the last column is the share of synthetic weight those donors carry. Donor-pool "
-           "average is unweighted. Donors with no 2010–2015 production row are missing; for donors whose "
-           "2010–2015 rows are multi-network company totals, level variables (log supply) are missing and ratio "
-           "variables are kept (docs/COVARIATES.md). CHP is the share of 2010–2015 years with CHP production. "
-           "Mäntsälä's production values are company rows and include the small Saari network (114.02). "
-           "Proxies: Hammaslahti (152.13) is not in the 2010–2015 production statistics (Vapo did not report it "
-           "until 2016), so its 2016–2018 values are used; Lumijoki (141.01) is inside an Oulun Seudun Sähkö "
-           "company total until 2019, so its own 2020–2024 supply is used for log supply. Suomu (085.03) has no rows of its own and is "
-           "reported in the Kemijärven Energia ja Vesi company total (085): ratio variables from 085, log supply "
-           "missing (docs/DATA_NOTES.md).",
+           "average is unweighted. Fixed-fee share and pre-period mean price come from each donor's own prices. "
+           "For log supply, CHP and density one proxy rule applies (docs/DATA_NOTES.md): (1) the donor's own "
+           "2010–2015 production rows (a company row counts as own only if the company had one priced network in "
+           "2010–2015); (2) otherwise its own rows from the nearest years after 2015 (up to six years); (3) otherwise "
+           "the company total allocated by the donor's share of the company's installed heat capacity in the 2010 "
+           "plant list (log supply; CHP and density take the company value). Capacity shares are rough: capacity "
+           "is not output, and the one check available (Lumijoki, below) is off by a factor of about three. "
+           "Weighted donors not on rule 1: "
+           + "; ".join(f"{NAMES.get(t.donor, t.donor)} ({t.donor}, w {t.weight:.3f}): rule {t.rule}, "
+                       + (f"own {t.years}" if t.rule == "2" else
+                          f"{t.capacity_share:.1%} of company {t.company}'s capacity ({t.plant_mw:g} of {t.company_mw:g} MW)")
+                       for t in pt[(pt.weight > 0) & pt.rule.isin(["2", "3"])].itertuples())
+           + f". Rule 2 or 3 is used for {int(pt.rule.isin(['2', '3']).sum())} of the {len(POOL)} donors in all; "
+           f"{int((pt.rule == 'missing').sum())} stay missing (Kouvola 038.01 / 038.02: plants not attributable "
+           "between its networks). CHP is the share of 2010–2015 years with CHP production. Mäntsälä's production "
+           "values are company rows and include the small Saari network (114.02). "
+           f"Check of rule 3 on Lumijoki: {v.supply_gwh:.1f} GWh from the Oulun Seudun Sähkö total "
+           f"({v.capacity_share:.1%} of capacity) vs {v.own_2020_2024_supply_gwh:.1f} GWh own 2020–2024 supply.",
            "",
            f"Robustness, covariates as predictors: a separate synthetic on the 11 lags, the pre-period mean price "
            f"and the {len(COVS)} kept covariates, equal V, scpi_pkg weights, "

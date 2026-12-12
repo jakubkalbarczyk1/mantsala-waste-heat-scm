@@ -87,6 +87,7 @@ Numbering follows the submitted paper.
 | Table 3 | `outputs/results/scm_balance_weights.csv` | `src/15_scm_balance_table.py` |
 | Table 4 | `outputs/results/scm_robustness_clean.md`, `outputs/results/scm_pool_cutoffs.md` | `src/18_scm_robustness_clean.py`, `src/16_scm_pool_cutoffs_mde.py` |
 | Appendix | `outputs/results/donor_screen.md` | `src/donor_screen.py` |
+| Appendix | `outputs/results/scm_balance_proxies.csv` (balance-table proxy rule) | `src/15_scm_balance_table.py` |
 | Appendix | `outputs/results/scm_pool_mde.csv` | `src/16_scm_pool_cutoffs_mde.py` |
 | Appendix | `outputs/results/replication_check.md` | `src/23_replication_check.py` |
 | Appendix | `outputs/results/scm_energy_fee.md` | `src/22_scm_energy_fee.py` |
