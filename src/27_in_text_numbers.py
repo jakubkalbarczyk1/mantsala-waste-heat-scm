@@ -17,7 +17,10 @@ assert len(S.columns) == 128 and len(units) == 127
 # Section 3.2: pre-period mean price and its rank among the 128 networks in the price panel
 mean_pre = S.loc[PRE].mean()
 m_mean = mean_pre[TREATED]
-share_below = (mean_pre[units] < m_mean).sum() / len(S.columns)   # share of all 128 networks below Mäntsälä
+n_below = int((mean_pre[units] < m_mean).sum())    # other networks with a lower mean
+rank = 1 + int((mean_pre[units] > m_mean).sum())    # 1 = highest (ties count as lower-or-equal)
+assert n_below + rank - 1 == len(units), "ties in the mean price: rank wording would be ambiguous"
+ORD = {1: "highest", 2: "second", 3: "third", 4: "fourth", 5: "fifth"}
 
 pr = pd.read_csv(PROCESSED / "prices_long.csv", dtype={"nid": str}, low_memory=False)
 p3 = pr[(pr.nid == TREATED) & (pr.btype == "III") & (pr.method == "new")].set_index("period").sort_index()
@@ -38,7 +41,8 @@ n_missing = lambda pool: sum(1 for u in pool if pd.isna(gas.get(u)))
 
 rows = [
     ("3.2", "Mäntsälä mean Type III price, Jul 2010 – Jul 2015", f"{m_mean:.2f} €/MWh"),
-    ("3.2", "Share of the 128 networks with a lower 2010–2015 mean price", f"{share_below:.1%} ({(mean_pre[units] < m_mean).sum()} of 128)"),
+    ("3.2", "Rank of Mäntsälä's 2010–2015 mean price",
+     f"{ORD[rank] if rank == 1 else ORD[rank] + '-highest'} of 128 networks ({n_below} of the other 127 lower)"),
     ("3.2", "Mäntsälä Type III energy fee, Jan 2013 – Jul 2015", f"{fee_1315[0]:.2f} €/MWh"),
     ("3.2, 8", "Natural gas, share of Mäntsälä's fuel input, 2015", f"{m.sh_gas.loc[2015]:.1%}"),
     ("3.2", "Networks other than Mäntsälä with gas > 50% of fuel input, 2010–2015 average",

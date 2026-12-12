@@ -7,9 +7,9 @@ authors:
   - family-names: Kalbarczyk
     given-names: Jakub
     affiliation: Minerva University
-version: 1.0.0
+version: 1.0.1
 repository-code: "https://github.com/jakubkalbarczyk1/mantsala-waste-heat-scm"
-url: "https://github.com/jakubkalbarczyk1/mantsala-waste-heat-scm/releases/tag/v1.0.0"
+url: "https://github.com/jakubkalbarczyk1/mantsala-waste-heat-scm/releases/tag/v1.0.1"
 date-released: 2026-12-12
 license: MIT
 keywords:

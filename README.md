@@ -5,11 +5,23 @@ Code and results for
 > Kalbarczyk, J. (2026). *Does Recycled Heat Make Heating Cheaper? A Synthetic Control Analysis
 > of Data Center Waste Heat in Mäntsälä, Finland.* Capstone paper, Minerva University.
 
+## Contents
+
+- [What the paper finds](#what-the-paper-finds)
+- [Quick start](#quick-start)
+- [Computational requirements](#computational-requirements)
+- [Data sources](#data-sources)
+- [Paper exhibits](#paper-exhibits) (including [in-text numbers](#in-text-numbers))
+- [Description of programs](#description-of-programs)
+- [Known data quirks](#known-data-quirks)
+- [License and citation](#license-and-citation)
+- [References](#references)
+
 ## What the paper finds
 
 From 2016, Mäntsälä's district heating network took in waste heat from a data center, which supplied
 30–62% of its heat. Compared with a synthetic control built from 75 Finnish networks without heat recovery,
-Mäntsälä's price for an apartment block was on average only 1.00 €/MWh lower over 2016–2022, well within
+Mäntsälä's price for an apartment block was on average 1.00 €/MWh lower over 2016–2022, well within
 the range seen in placebo networks (p = 0.69). The design could have detected a price cut of about
 5 €/MWh, which is below the cut that full pass-through of the fuel savings would have produced.
 
@@ -112,7 +124,7 @@ Numbers the paper cites in the text, outside any figure or table. Step 27 writes
 | Paper section | Number | Value | Made by |
 |---|---|---|---|
 | 3.2 | Mäntsälä's mean Type III price, Jul 2010 – Jul 2015 | 98.2 €/MWh (also Table 2, 98.21) | `src/27_in_text_numbers.py` (and step 15) |
-| 3.2 | Share of the 128 networks with a lower 2010–2015 mean price | 97.7% (125 of 128) | `src/27_in_text_numbers.py` |
+| 3.2 | Rank of Mäntsälä's 2010–2015 mean price | third-highest of 128 networks (125 of the other 127 lower) | `src/27_in_text_numbers.py` |
 | 3.2 | Mäntsälä's energy fee, 2013–2015 | 95.53 €/MWh | `src/27_in_text_numbers.py` (also Fig. 2) |
 | 3.2, 8 | Natural gas, share of Mäntsälä's fuel input, 2015 | 89% | `src/27_in_text_numbers.py` (also Fig. 1) |
 | 3.2 | Other networks running mainly on gas (> 50% of fuel input, 2010–2015 average) | 13 of 127 (19 without fuel data); 13 of 120 full, 9 of 75 clean | `src/27_in_text_numbers.py` (the 9 / 13 are the Appendix D donors of step 18) |
@@ -144,22 +156,8 @@ Numbers the paper cites in the text, outside any figure or table. Step 27 writes
 
 ### Project history (optional, not run)
 
-Steps that feed no paper exhibit are in `archive/src/` and reproduce at git tag `history-2026-12`
-(`git checkout history-2026-12 && python run_pipeline.py`); [`archive/README.md`](archive/README.md) has details.
-
-| Step | What it was |
-|---|---|
-| 05 | First descriptive look at Mäntsälä's price |
-| 06 | Early synthetic control with a hand-written SciPy solver (now `scm_helpers.scm_weights`) |
-| 08–10 | First scpi_pkg fits and robustness on the unscreened 127-donor pool, January lags (9 Nov 2026) |
-| 11 | First clean pools without the donor screen (81 donors) |
-| 12, 12b | Covariate specifications, covariate-weight sweep, single covariates on the 81-donor pool |
-| 13, 13b | Search over lag sets × covariates and their placebo p-values |
-| 17 | Why the estimate moves between the 10% and 15% cutoffs (explanatory) |
-| 19 | Covariate screen behind the choice of balance covariates (its definitions are now `src/covariates.py`) |
-| 20 | scpi prediction intervals, dropped from the paper (last results in `DATA_NOTES.md`) |
-| 24 | Two-panel version of Figs. 1–2 |
-| 25 | Descriptive statistics table (not in the paper) |
+Steps that feed no paper exhibit are in `archive/src/` and reproduce at git tag `history-2026-12` of the course
+repository; [`archive/README.md`](archive/README.md) lists each one and what it did.
 
 ## Known data quirks
 
@@ -171,7 +169,7 @@ These are documented in detail in [`DATA_NOTES.md`](DATA_NOTES.md); none changes
   centre network (114.01) is reported on its own.
 - **`hr_share` is broader than waste heat.** The statistics' "heat recovery and heat pumps" category also
   includes flue-gas condensers at biomass plants and other heat pumps. For donors it is an upper bound on
-  external waste heat, so the 10% screen is conservative.
+  external waste heat, so the screen may exclude some uncontaminated donors but does not admit contaminated ones.
 - **Lieksa label under 152.05.** Network 152.05 is Forssa ("Vapo Oy, Forssa" to 2019, then "Nevel Oy,
   Forssa"), but its July 2009 and January 2010 price rows carry the name "Vapo Oy, Lieksa" (Lieksa is
   152.03). Only the long-series check (from 2002) uses those periods. Forssa's weight is 0 in the clean pool

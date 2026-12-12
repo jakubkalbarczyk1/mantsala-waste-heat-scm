@@ -1,7 +1,7 @@
 | Paper section | Quantity | Value |
 |---|---|---|
 | 3.2 | Mäntsälä mean Type III price, Jul 2010 – Jul 2015 | 98.21 €/MWh |
-| 3.2 | Share of the 128 networks with a lower 2010–2015 mean price | 97.7% (125 of 128) |
+| 3.2 | Rank of Mäntsälä's 2010–2015 mean price | third-highest of 128 networks (125 of the other 127 lower) |
 | 3.2 | Mäntsälä Type III energy fee, Jan 2013 – Jul 2015 | 95.53 €/MWh |
 | 3.2, 8 | Natural gas, share of Mäntsälä's fuel input, 2015 | 89.1% |
 | 3.2 | Networks other than Mäntsälä with gas > 50% of fuel input, 2010–2015 average | 13 of 127 (19 without fuel data); full pool 13 of 120; clean pool 9 of 75 |
